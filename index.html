@@ -30,6 +30,19 @@ h1{font-weight:400;font-size:clamp(32px,6vw,48px);line-height:1.15;margin:18px 0
 h2{font-weight:400;font-size:28px;margin:34px 0 8px}
 .etched{text-shadow:0 1px 0 #04142e,0 0 9px rgba(150,210,255,.35);animation:clear 1.2s .3s both;overflow-wrap:anywhere}
 .etched p{font-size:clamp(20px,3.4vw,24px);margin:0 0 18px;position:relative}
+.etched h2{font-size:clamp(26px,4.4vw,32px);line-height:1.25;margin:30px 0 14px}
+.etched ul{margin:0 0 18px;padding-left:26px;font-size:clamp(20px,3.4vw,24px)}.etched li{margin-bottom:6px}
+.etched blockquote{margin:0 0 18px;padding:4px 0 4px 20px;border-left:3px solid #8cc4ff;font-style:italic;font-size:clamp(21px,3.6vw,26px);color:#d8ecff}
+.etched hr{border:0;height:1px;margin:30px 12%;background:linear-gradient(90deg,transparent,#bfe0ff,transparent);transform:rotate(-.6deg)}
+.etched strong{text-shadow:0 0 .5px #fff,0 0 .5px #fff,0 0 12px rgba(150,210,255,.6)}
+.etched s{color:#8fb0d4}.etched s .w i{text-decoration:line-through}
+.etched a .w i{text-decoration:underline;text-underline-offset:4px}
+.etched mark{background:transparent;color:#fff;text-shadow:0 0 6px #8cc4ff,0 0 18px #5a9de6}
+.ink{cursor:pointer;border-radius:6px;background:rgba(190,225,255,.22)}
+.ink:not(.shown){color:transparent!important;text-shadow:none!important;user-select:none}
+.ink:not(.shown) *{color:transparent!important;text-shadow:none!important;pointer-events:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#preview{min-height:48vh}
 .w{display:inline-block;white-space:nowrap}.w i{display:inline-block;font-style:normal}
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
 button,.btn{font:inherit;font-size:19px;min-height:46px;padding:0 22px;display:inline-flex;align-items:center;border:1px solid rgba(200,230,255,.65);border-radius:14px 9px 16px 7px;background:rgba(60,120,200,.28);color:#f0f8ff;cursor:pointer;text-decoration:none}
@@ -121,7 +134,41 @@ function rough(text, seed) {
   return text.split(/(\s+)/).map(part => /^\s*$/.test(part) ? part :
     '<span class="w">' + Array.from(part).map(c => `<i style="transform:translateY(${((r()-.5)*2.6).toFixed(1)}px) rotate(${((r()-.5)*6).toFixed(1)}deg);opacity:${(1-r()*.18).toFixed(2)}">${esc(c)}</i>`).join('') + '</span>').join('');
 }
-const paras = (body, seed) => body.split('\n').filter(t => t.trim()).map((t, i) => `<p>${rough(t, seed + i * 700)}</p>`).join('');
+const MARKS = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\|\|(.+?)\|\||\*\*(.+?)\*\*|~~(.+?)~~|==(.+?)==|\*(.+?)\*/g;
+function inline(text, seed) {
+  let out = '', last = 0;
+  for (const m of text.matchAll(MARKS)) {
+    out += rough(text.slice(last, m.index), seed + last);
+    const [all, label, url, secret, bold, struck, glow, slant] = m, n = seed + m.index + 3;
+    if (url) out += `<a href="${esc(url)}" target="_blank" rel="noopener">${inline(label, n)}</a>`;
+    else if (secret) out += `<span class="ink" role="button" tabindex="0" aria-label="Hidden ink, tap to read">${inline(secret, n)}</span>`;
+    else if (bold) out += `<strong>${inline(bold, n)}</strong>`;
+    else if (struck) out += `<s>${inline(struck, n)}</s>`;
+    else if (glow) out += `<mark>${inline(glow, n)}</mark>`;
+    else out += `<em>${inline(slant, n)}</em>`;
+    last = m.index + all.length;
+  }
+  return out + rough(text.slice(last), seed + last);
+}
+function paras(body, seed) {
+  let out = '', list = false;
+  body.split('\n').forEach((line, i) => {
+    const n = seed + i * 700, item = line.startsWith('- ');
+    if (list && !item) { out += '</ul>'; list = false; }
+    if (!line.trim()) return;
+    if (item) { if (!list) { out += '<ul>'; list = true; } out += `<li>${inline(line.slice(2), n)}</li>`; }
+    else if (line.trim() === '---') out += '<hr>';
+    else if (line.startsWith('## ')) out += `<h2>${inline(line.slice(3), n)}</h2>`;
+    else if (line.startsWith('> ')) out += `<blockquote>${inline(line.slice(2), n)}</blockquote>`;
+    else out += `<p>${inline(line, n)}</p>`;
+  });
+  return out + (list ? '</ul>' : '');
+}
+// Text without the marks, and without anything written in hidden ink.
+const plain = t => t.replace(/\|\|.+?\|\|/g, '...').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*|~~|==|\*/g, '').replace(/^(## |> |- |---)/gm, '');
+const mask = t => t.replace(/\|\|([^\n]*?)(\|\||$)/gm, (m, x, end) => '||' + x.replace(/\S/g, '•') + end);
+const reveal = e => { const x = e.target.closest('.ink'); if (x && (e.type === 'click' || e.key === 'Enter')) x.classList.add('shown'); };
+document.addEventListener('click', reveal); document.addEventListener('keydown', reveal);
 const glass = (inner, cls = '') => `<div class="pane ${cls}"><div class="glass">
 <svg class="cracks" viewBox="0 0 800 700" preserveAspectRatio="none" aria-hidden="true"><path d="M610 0L668 78L661 117L702 176M668 78L716 94"/><path d="M0 560C80 538 130 510 208 502"/><path d="M512 690L640 654M530 700L598 686"/></svg>
 <span class="bubble" style="right:30px;bottom:56px;width:15px;height:13px"></span><span class="bubble" style="left:20px;top:84px;width:9px;height:9px"></span>
@@ -147,7 +194,7 @@ function replay(rec, el, done) {
       const [, at, del, add] = rec[i++];
       text = text.slice(0, at) + add + text.slice(at + del);
     }
-    el.textContent = text;
+    el.textContent = mask(text);
     if (i < rec.length) later(tick, 30); else later(done, 700);
   };
   tick();
@@ -170,7 +217,7 @@ function watcher(button, p, seed) {
 async function home() {
   const list = published(await store.all()), p = list.at(-1);
   if (!p) { app.innerHTML = glass('<h1>The first pane is still blank.</h1>'); return; }
-  const first = p.body.split('\n').find(t => t.trim()) || '';
+  const first = plain(p.body).split('\n').find(t => t.trim()) || '';
   app.innerHTML = glass(`<div class="meta"><span>sklo ${pad(p.num)}</span><span>${day(p.published_at)}</span></div>
     <div class="etched"><h1>${rough(p.title, p.num)}</h1><p>${rough(first.length > 220 ? first.slice(0, 220) + '...' : first, p.num + 50)}</p></div>
     <a class="btn" href="#/pane/${p.num}">Read this pane</a>`) +
@@ -208,7 +255,7 @@ async function archive() {
   const list = published(await store.all()).reverse();
   app.innerHTML = '<h1>Archive</h1><input id="q" type="search" placeholder="Search every pane" aria-label="Search every pane"><div id="found"></div>';
   const draw = q => {
-    const hits = list.filter(p => (p.title + ' ' + p.body).toLowerCase().includes(q.toLowerCase()));
+    const hits = list.filter(p => (p.title + ' ' + plain(p.body)).toLowerCase().includes(q.toLowerCase()));
     let year = '', html = '';
     for (const p of hits) {
       const y = new Date(p.published_at).getFullYear();
@@ -290,6 +337,8 @@ async function desk() {
   });
 }
 
+const TOOLS = [['bold','<b>Bold</b>'],['slant','<i>Italic</i>'],['head','Heading'],['quote','Quote'],['list','List'],['rule','Divider'],['struck','<s>Strike</s>'],['glow','Glow'],['ink','Hidden ink'],['link','Link'],['preview','Preview']];
+
 async function write(id) {
   if (!owner) return signIn();
   const rows = await store.all(), found = rows.find(p => p.id === id);
@@ -299,6 +348,8 @@ async function write(id) {
   const recording = p.rec.length > 0 || p.body === '';
   app.innerHTML = glass(`<div class="meta"><span>${p.num ? 'sklo ' + pad(p.num) : 'Draft'}</span><span id="state"></span></div>
     <input id="title" placeholder="Name this pane" aria-label="Title" style="font-size:34px">
+    <div class="tools" id="tools">${TOOLS.map(([id, name]) => `<button type="button" class="small" data-tool="${id}">${name}</button>`).join('')}</div>
+    <div class="etched" id="preview" hidden></div>
     <textarea id="text" placeholder="Type. Mistakes stay in the replay." aria-label="Your text"></textarea>
     <label class="check"><input type="checkbox" id="share"> Publish the replay (readers see what you typed and deleted). Unticked, it is erased on publishing.</label>`, p.parent_id ? 'under' : '') +
     `<div class="row"><button id="go">${isDraft ? 'Etch it' : 'Save changes'}</button><a class="btn" href="#/desk">Back to desk</a></div>`;
@@ -323,6 +374,35 @@ async function write(id) {
     last = now; p.body = text.value; touched();
   };
   title.oninput = share.onchange = touched;
+  const preview = document.getElementById('preview');
+  const swap = (from, to, value, a, b) => {
+    text.setRangeText(value, from, to);
+    text.focus(); text.setSelectionRange(a, b); text.oninput();
+  };
+  document.querySelectorAll('[data-tool]').forEach(btn => {
+    btn.onpointerdown = e => e.preventDefault();
+    btn.onclick = () => {
+      const tool = btn.dataset.tool;
+      if (tool === 'preview') {
+        const show = preview.hidden;
+        preview.hidden = !show; text.hidden = show; btn.textContent = show ? 'Keep writing' : 'Preview';
+        if (show) preview.innerHTML = paras(text.value, p.num || 1);
+        return;
+      }
+      if (!preview.hidden) return;
+      const a = text.selectionStart, b = text.selectionEnd, picked = text.value.slice(a, b);
+      const wrap = {bold: '**', slant: '*', struck: '~~', glow: '==', ink: '||'}[tool];
+      if (wrap) return swap(a, b, wrap + picked + wrap, a + wrap.length, b + wrap.length);
+      const start = text.value.lastIndexOf('\n', a - 1) + 1;
+      const mark = {head: '## ', quote: '> ', list: '- '}[tool];
+      if (mark) return swap(start, start, mark, a + mark.length, b + mark.length);
+      if (tool === 'rule') { const add = (a && text.value[a - 1] !== '\n' ? '\n' : '') + '---\n'; return swap(a, b, add, a + add.length, a + add.length); }
+      const url = (prompt('Paste the link address (https://...)') || '').trim();
+      if (!/^https?:\/\/[^\s)]+$/.test(url)) return;
+      const words = picked || 'link', add = `[${words}](${url})`;
+      swap(a, b, add, a + 1, a + 1 + words.length);
+    };
+  });
   for (const el of [title, text]) {
     const no = e => { e.preventDefault(); state.textContent = 'No pasting. Your hand only.'; };
     el.onpaste = no; el.ondrop = no;
