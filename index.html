@@ -69,10 +69,46 @@ label.check input{width:20px;height:20px}
 @keyframes shatter{30%{transform:rotate(2deg) scale(1.02)}to{transform:translateY(60vh) rotate(14deg) scale(.7);opacity:0;filter:blur(6px)}}
 @media (max-width:600px){header{padding:14px}.brand{font-size:28px}.brand small{display:none}nav{gap:16px;font-size:18px}main{padding:6px 8px 60px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- glass effects ---- */
+.row,.rack{position:relative;z-index:2}
+.l1,.l2,.l3{animation-timing-function:ease-in-out}
+.l1{animation:roam1 14s ease-in-out infinite}
+.l2{animation:roam2 18s ease-in-out infinite}
+.l3{left:38vw;top:30vh;width:26vmax;height:26vmax;background:radial-gradient(circle,rgba(150,180,255,.6),rgba(120,110,255,.2) 40%,transparent 68%);animation:roam3 11s ease-in-out infinite}
+@keyframes roam1{33%{transform:translate(28vw,12vh) scale(1.2)}66%{transform:translate(10vw,38vh) scale(.85)}}
+@keyframes roam2{33%{transform:translate(-30vw,-18vh) scale(.8)}66%{transform:translate(-8vw,-42vh) scale(1.15)}}
+@keyframes roam3{25%{transform:translate(-30vw,22vh)}50%{transform:translate(24vw,30vh) scale(1.3)}75%{transform:translate(32vw,-24vh)}}
+.shard{position:fixed;z-index:-1;pointer-events:none;background:linear-gradient(140deg,rgba(210,240,255,.55),rgba(60,130,220,.08) 55%,rgba(150,200,255,.35));animation:float 21s ease-in-out infinite}
+.s1{left:7vw;top:22vh;width:130px;height:220px;clip-path:polygon(40% 0,100% 62%,22% 100%,0 46%)}
+.s2{right:6vw;top:14vh;width:170px;height:150px;clip-path:polygon(0 18%,100% 0,66% 100%);animation-duration:27s;animation-direction:reverse}
+.s3{right:16vw;bottom:6vh;width:110px;height:190px;clip-path:polygon(18% 0,100% 30%,52% 100%,0 70%);animation-duration:17s}
+@keyframes float{50%{transform:translate(5vw,-9vh) rotate(38deg)}}
+.pane::after{content:'';position:absolute;inset:4% 3%;z-index:-1;border-radius:30px;box-shadow:0 0 60px 18px rgba(90,170,255,.38),0 40px 90px 10px rgba(0,10,40,.8);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+.glass{--mx:30%;--my:20%;--rx:0deg;--ry:0deg;transform:perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry));background:linear-gradient(152deg,rgba(215,240,255,.32),rgba(100,170,240,.14) 18%,rgba(16,48,96,.62) 42%,rgba(12,36,78,.66) 70%,rgba(120,190,245,.2) 88%,rgba(225,245,255,.36));backdrop-filter:blur(14px) saturate(2) brightness(1.12);-webkit-backdrop-filter:blur(14px) saturate(2) brightness(1.12)}
+.shine,.glint,.edge,.sweep,.glints{position:absolute;inset:0;pointer-events:none}
+.shine{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(215,240,255,.26),rgba(120,190,255,.1) 40%,transparent 70%),linear-gradient(118deg,transparent 12%,rgba(255,255,255,.09) 18%,rgba(255,255,255,.02) 27%,transparent 28%,transparent 62%,rgba(255,255,255,.06) 66%,transparent 74%)}
+.glints{-webkit-mask-image:radial-gradient(260px circle at var(--mx) var(--my),#000,transparent 75%);mask-image:radial-gradient(260px circle at var(--mx) var(--my),#000,transparent 75%)}
+.glint{width:100%;height:100%;fill:none;stroke:#fff;stroke-width:2;filter:drop-shadow(0 0 4px #9fd4ff)}
+.glint path,.edge polygon{vector-effect:non-scaling-stroke}
+.edge{width:100%;height:100%;fill:none}
+.sweep{overflow:hidden}
+.sweep::before{content:'';position:absolute;top:-40%;bottom:-40%;left:0;width:22%;background:linear-gradient(90deg,transparent,rgba(220,242,255,.2) 45%,rgba(255,255,255,.32) 50%,rgba(220,242,255,.2) 55%,transparent);transform:translateX(-180%) rotate(18deg);animation:sweep 8s ease-in-out 1.2s infinite}
+@keyframes sweep{0%{transform:translateX(-180%) rotate(18deg)}28%,100%{transform:translateX(640%) rotate(18deg)}}
+@media (max-width:600px){.shard{transform:scale(.6)}.s3{display:none}}
+
+/* when the graphics chip draws the glass, the CSS version steps aside */
+#gl{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:-1;pointer-events:none;display:none}
+.gl #gl{display:block}
+.gl .light,.gl .shard,.gl .shine,.gl .sweep,.gl .cracks,.gl .glints,.gl .edge,.gl .bubble,.gl .pane::after{display:none}
+.gl .glass{background:none;box-shadow:none;clip-path:none;backdrop-filter:none;-webkit-backdrop-filter:none;transform:none}
 </style>
 </head>
 <body>
-<div class="light l1"></div><div class="light l2"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="light l1"></div><div class="light l2"></div><div class="light l3"></div>
+<div class="shard s1"></div><div class="shard s2"></div><div class="shard s3"></div>
 <header>
   <a class="brand" href="#/" aria-label="sklo home">
     <svg width="34" height="35" viewBox="30 28 142 146" aria-hidden="true"><path d="M36 36L112 30L94 104L34 122Z" fill="#5a9de6"/><path d="M124 30L168 34L162 134L106 102Z" fill="#bfe0ff"/><path d="M34 134L98 114L160 146L156 170L40 172Z" fill="#2a66ac"/></svg>
@@ -169,10 +205,204 @@ const plain = t => t.replace(/\|\|.+?\|\|/g, '...').replace(/\[([^\]]+)\]\([^)]*
 const mask = t => t.replace(/\|\|([^\n]*?)(\|\||$)/gm, (m, x, end) => '||' + x.replace(/\S/g, '•') + end);
 const reveal = e => { const x = e.target.closest('.ink'); if (x && (e.type === 'click' || e.key === 'Enter')) x.classList.add('shown'); };
 document.addEventListener('click', reveal); document.addEventListener('keydown', reveal);
+const CRACKS = '<path d="M610 0L668 78L661 117L702 176M668 78L716 94"/><path d="M0 560C80 538 130 510 208 502"/><path d="M512 690L640 654M530 700L598 686"/>';
+const RIM = '12,4 176,0 384,6 608,1 780,7 800,21 794,231 800,252 792,280 797,504 790,672 760,697 560,693 328,700 96,695 56,689 16,696 3,665 10,420 0,217 8,35';
 const glass = (inner, cls = '') => `<div class="pane ${cls}"><div class="glass">
-<svg class="cracks" viewBox="0 0 800 700" preserveAspectRatio="none" aria-hidden="true"><path d="M610 0L668 78L661 117L702 176M668 78L716 94"/><path d="M0 560C80 538 130 510 208 502"/><path d="M512 690L640 654M530 700L598 686"/></svg>
+<div class="shine"></div><div class="sweep"></div>
+<svg class="cracks" viewBox="0 0 800 700" preserveAspectRatio="none" aria-hidden="true">${CRACKS}</svg>
+<div class="glints"><svg class="glint" viewBox="0 0 800 700" preserveAspectRatio="none" aria-hidden="true">${CRACKS}</svg></div>
+<svg class="edge" viewBox="0 0 800 700" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#6fc3ff" stop-opacity=".5"/><stop offset=".55" stop-color="#8d8bff" stop-opacity=".25"/><stop offset=".8" stop-color="#7fe6ff" stop-opacity=".6"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><polygon points="${RIM}" stroke="url(#rim)" stroke-width="5"/><polygon points="${RIM}" stroke="url(#rim)" stroke-width="1" opacity=".6" transform="translate(11 10) scale(.972 .971)"/></svg>
 <span class="bubble" style="right:30px;bottom:56px;width:15px;height:13px"></span><span class="bubble" style="left:20px;top:84px;width:9px;height:9px"></span>
 <div style="position:relative">${inner}</div></div></div>`;
+
+/* ---------- light on the glass: follows the pointer, wanders when it rests ---------- */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let px = 0, py = 0, moved = -1e9, last = 0;
+  addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; moved = performance.now(); });
+  const frame = t => {
+    requestAnimationFrame(frame);
+    if (t - last < 33) return;
+    last = t;
+    const g = document.querySelector('.glass');
+    if (!g) return;
+    const box = g.getBoundingClientRect(), live = t - moved < 3000;
+    const x = live ? px - box.left : box.width * (.5 + .42 * Math.sin(t / 2600));
+    const y = live ? py - box.top : Math.min(box.height, innerHeight) * (.4 + .3 * Math.sin(t / 1900));
+    g.style.setProperty('--mx', x + 'px'); g.style.setProperty('--my', y + 'px');
+    const still = g.querySelector('textarea, input');
+    const clamp = v => Math.max(-1, Math.min(1, v));
+    g.style.setProperty('--ry', still ? '0deg' : (clamp(x / box.width * 2 - 1) * 2.2).toFixed(2) + 'deg');
+    g.style.setProperty('--rx', still ? '0deg' : (clamp(1 - y / box.height * 2) * 1.6).toFixed(2) + 'deg');
+  };
+  requestAnimationFrame(frame);
+}
+
+/* ---------- real glass: bends, splits and reflects what is behind it ---------- */
+(() => {
+  const cv = document.getElementById('gl');
+  const gl = cv.getContext('webgl', {antialias: false, powerPreference: 'high-performance'});
+  if (!gl) return;
+  const rim = RIM.split(' ').map(q => q.split(',').map(Number)), N = rim.length;
+  const vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  const fs = `
+precision highp float;
+uniform vec2 res, mouse; uniform float scale, t, on; uniform vec4 box; uniform vec2 pts[${N}];
+float hash(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float seg(vec2 p,vec2 a,vec2 b){vec2 e=b-a,w=p-a;return length(w-e*clamp(dot(w,e)/dot(e,e),0.,1.));}
+vec3 blob(vec2 p,vec2 c,float r,vec3 col){vec2 d=(p-c)/r;return col*exp(-dot(d,d)*2.6);}
+// the room behind the glass
+vec3 scene(vec2 p){
+  float m=max(res.x,res.y);
+  vec3 c=mix(vec3(.012,.028,.07),vec3(.02,.055,.12),p.y/res.y);
+  c+=blob(p,res*vec2(.22+.16*sin(t*.21),.30+.18*cos(t*.17)),m*.30,vec3(.10,.38,.82));
+  c+=blob(p,res*vec2(.80+.14*cos(t*.16),.68+.20*sin(t*.23)),m*.28,vec3(.02,.40,.55));
+  c+=blob(p,res*vec2(.55+.30*sin(t*.13+2.),.45+.30*sin(t*.29)),m*.17,vec3(.32,.26,.72));
+  for(int i=0;i<9;i++){float k=float(i);
+    vec2 q=vec2(hash(vec2(k,1.)),hash(vec2(k,2.)));
+    q=fract(q+vec2(.012,-.018)*t*(.3+hash(vec2(k,3.))));
+    float r=6.+30.*hash(vec2(k,4.)),d=length(p-q*res);
+    c+=vec3(.30,.60,.95)*(smoothstep(r,r*.72,d)*.20+smoothstep(2.5,0.,abs(d-r*.86))*.12);}
+  for(int i=0;i<3;i++){float k=float(i);
+    vec2 o=res*vec2(.12+.38*k,.25+.22*sin(k*2.1))+vec2(sin(t*.11+k*2.),cos(t*.14+k))*70.;
+    float a=-.9+k*.7+.12*sin(t*.2+k);vec2 u=vec2(cos(a),sin(a));
+    float d=seg(p,o-u*m*.16,o+u*m*.16);
+    c+=vec3(.40,.70,1.)*(exp(-d*d/18.)*.28+exp(-d*d/900.)*.10);}
+  return c;
+}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,res.y*scale-gl_FragCoord.y)/scale;
+  vec3 col=scene(p);
+  if(on>.5){
+    float d=1e9,sgn=1.;vec2 near=vec2(0.);
+    vec2 pj=pts[${N - 1}];
+    for(int i=0;i<${N};i++){
+      vec2 pi=pts[i],e=pj-pi,w=p-pi,b=w-e*clamp(dot(w,e)/dot(e,e),0.,1.);
+      if(dot(b,b)<d){d=dot(b,b);near=b;}
+      bvec3 k=bvec3(p.y>=pi.y,p.y<pj.y,e.x*w.y>e.y*w.x);
+      if(all(k)||all(not(k)))sgn=-sgn;
+      pj=pi;
+    }
+    d=sgn*sqrt(d);
+    vec2 toL=mouse-p;
+    // shadow and spill of light around the pane
+    col*=1.-.55*exp(-max(d,0.)/38.)*step(0.,d)*smoothstep(-.2,.8,(p.y-box.y)/box.w);
+    col+=vec3(.12,.34,.62)*exp(-max(d,0.)/11.)*step(0.,d)*.26;
+    if(d<1.){
+      vec2 local=p-box.xy;
+      float depth=-d,bw=46.;
+      float bevel=pow(1.-clamp(depth/bw,0.,1.),2.2);
+      vec2 out2=d<0.?-near/max(-d,.001):near/max(d,.001);
+      vec2 n=out2*bevel*1.9;
+      // old, uneven surface
+      float w0=noise(local/95.);
+      n+=vec2(noise((local+vec2(9,0))/95.)-w0,noise((local+vec2(0,9))/95.)-w0)*1.7;
+      float f0=noise(local/13.);
+      n+=vec2(noise((local+vec2(3,0))/13.)-f0,noise((local+vec2(0,3))/13.)-f0)*.10;
+      // cracks and bubbles
+      vec2 s=box.zw/vec2(800.,700.);
+      float cr=seg(local,vec2(610,0)*s,vec2(668,78)*s);
+      cr=min(cr,seg(local,vec2(668,78)*s,vec2(661,117)*s));
+      cr=min(cr,seg(local,vec2(661,117)*s,vec2(702,176)*s));
+      cr=min(cr,seg(local,vec2(668,78)*s,vec2(716,94)*s));
+      cr=min(cr,seg(local,vec2(0,560)*s,vec2(100,525)*s));
+      cr=min(cr,seg(local,vec2(100,525)*s,vec2(208,502)*s));
+      cr=min(cr,seg(local,vec2(512,690)*s,vec2(640,654)*s));
+      float crack=smoothstep(1.7,0.,cr);
+      n+=vec2(.8,-.6)*smoothstep(7.,0.,cr)*.5;
+      float bub=0.;
+      for(int i=0;i<3;i++){
+        vec2 c=i==0?vec2(box.z-38.,box.w-62.):i==1?vec2(26.,88.):vec2(box.z*.72,box.w*.16);
+        float rr=i==0?9.:i==1?5.5:3.5;vec2 q=(local-c)/rr;float l=length(q);
+        if(l<1.){n+=q*l*2.6;bub=max(bub,smoothstep(.55,1.,l)*.35+smoothstep(.35,0.,length(q+vec2(.35,.4))));}
+      }
+      // bend the light, each colour a little differently, with a soft frost inside
+      float thick=-62.;
+      float frost=2.+7.*smoothstep(0.,bw*1.6,depth);
+      vec3 g=vec3(0.);
+      for(int i=0;i<6;i++){
+        float a=float(i)*1.047+hash(p)*6.283;
+        vec2 jit=vec2(cos(a),sin(a))*frost*(.4+.6*hash(p+float(i)));
+        g.r+=scene(p+n*thick*1.16+jit).r;
+        g.g+=scene(p+n*thick+jit).g;
+        g.b+=scene(p+n*thick*.82+jit).b;
+      }
+      g/=6.;
+      g=g*vec3(.92,1.0,1.06)+vec3(.014,.034,.062);
+      float calm=smoothstep(6.,bw*1.5,depth);
+      g=mix(g,vec3(.035,.095,.205)+g*.28,calm*.82);
+      // light on the surface
+      vec3 nn=normalize(vec3(n,1.));
+      vec3 l=normalize(vec3(toL,300.));
+      vec3 h=normalize(l+vec3(0,0,1));
+      float nh=max(dot(nn,h),0.);
+      g+=vec3(.85,.94,1.)*(pow(nh,90.)*.55*(1.-calm*.75)+pow(nh,12.)*.07);
+      float fres=pow(1.-nn.z,1.6);
+      vec2 rp=(local+n*260.-(mouse-box.xy-box.zw*.5)*.18)/box.z;
+      float band=rp.x+rp.y*.55;
+      float room=smoothstep(.20,.23,band)*smoothstep(.36,.27,band)+.6*smoothstep(.41,.42,band)*smoothstep(.47,.44,band)+.5*smoothstep(.98,1.02,band)*smoothstep(1.14,1.06,band);
+      g+=vec3(.55,.76,1.)*(fres*.55+room*(.055+fres*.5));
+      float sweep=exp(-pow((band-(fract(t/9.)*5.-1.))*9.,2.));
+      g+=vec3(.7,.86,1.)*sweep*(.10+fres*.6);
+      float lit=exp(-dot(toL,toL)/52000.);
+      g+=vec3(.75,.9,1.)*crack*(.28+lit*.9);
+      g+=vec3(.8,.92,1.)*bub*.8;
+      // the cut edge catches light, coloured where it splits
+      float side=dot(out2,normalize(vec2(-.6,-.8)));
+      float lip=smoothstep(2.6,0.,depth);
+      g+=mix(vec3(.34,.58,.86),vec3(.90,.95,1.),abs(side))*lip*(.18+.55*abs(side)+lit*.5);
+      g+=vec3(.45,.72,1.)*exp(-pow((depth-13.)/1.4,2.))*(.10+.30*abs(side));
+      col=mix(col,g,smoothstep(1.,-1.,d));
+    }
+  }
+  col+=(hash(p+fract(t))-.5)/110.;
+  gl_FragColor=vec4(col,1.);
+}`;
+  const make = (type, src) => {
+    const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(sh));
+    return sh;
+  };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, make(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, make(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  const at = gl.getAttribLocation(prog, 'a');
+  gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+  const u = n => gl.getUniformLocation(prog, n);
+  const U = {res: u('res'), mouse: u('mouse'), scale: u('scale'), t: u('t'), on: u('on'), box: u('box'), pts: u('pts[0]')};
+  const pts = new Float32Array(N * 2), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let px = 0, py = 0, moved = -1e9, alive = true;
+  addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; moved = performance.now(); });
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); alive = false; document.body.classList.remove('gl'); });
+  document.body.classList.add('gl');
+  // lower the resolution if the device cannot keep up
+  let quality = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.25 : 1.5), prev = 0, slow = 0;
+  const draw = now => {
+    if (!alive) return;
+    requestAnimationFrame(draw);
+    if (prev && now - prev > 30 && now - prev < 400) slow++; else slow = Math.max(0, slow - 1);
+    prev = now;
+    if (slow > 40 && quality > .6) { quality *= .8; slow = 0; }
+    const W = cv.clientWidth, H = cv.clientHeight, w = Math.round(W * quality), h = Math.round(H * quality);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+    const el = document.querySelector('.glass'), t = still ? 6 : now / 1000;
+    gl.uniform2f(U.res, W, H); gl.uniform1f(U.scale, quality); gl.uniform1f(U.t, t);
+    gl.uniform1f(U.on, el ? 1 : 0);
+    if (el) {
+      const b = el.getBoundingClientRect();
+      rim.forEach(([x, y], i) => { pts[i*2] = b.left + x / 800 * b.width; pts[i*2+1] = b.top + y / 700 * b.height; });
+      gl.uniform2fv(U.pts, pts); gl.uniform4f(U.box, b.left, b.top, b.width, b.height);
+      const live = !still && now - moved < 3000;
+      gl.uniform2f(U.mouse, live ? px : b.left + b.width * (.5 + .42 * Math.sin(t / 2.6)), live ? py : b.top + Math.min(b.height, H) * (.35 + .3 * Math.sin(t / 1.9)));
+    }
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  requestAnimationFrame(draw);
+})();
 
 /* ---------- replay: each step is [wait, position, removed, added] ---------- */
 function step(before, after, wait) {
