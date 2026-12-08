@@ -134,16 +134,36 @@ function step(before, after, wait) {
   while (b < before.length - a && b < after.length - a && before[before.length-1-b] === after[after.length-1-b]) b++;
   return [wait, a, before.length - a - b, after.slice(a, after.length - b)];
 }
+// Fast forward: pauses are squeezed and the whole replay never runs longer than 12 seconds.
 function replay(rec, el, done) {
+  let total = 0;
+  const when = rec.map(([wait]) => total += Math.min(wait, 500) / 5);
+  const speed = Math.max(1, total / 12000), start = Date.now();
   let text = '', i = 0;
   el.style.whiteSpace = 'pre-wrap';
-  const next = () => {
-    const [, at, del, add] = rec[i++];
-    text = text.slice(0, at) + add + text.slice(at + del);
+  const tick = () => {
+    const now = (Date.now() - start) * speed;
+    while (i < rec.length && when[i] <= now) {
+      const [, at, del, add] = rec[i++];
+      text = text.slice(0, at) + add + text.slice(at + del);
+    }
     el.textContent = text;
-    if (i < rec.length) later(next, Math.min(rec[i][0], 1200)); else later(done, 1800);
+    if (i < rec.length) later(tick, 30); else later(done, 700);
   };
-  later(next, 300);
+  tick();
+}
+function watcher(button, p, seed) {
+  if (!button) return;
+  let playing = false;
+  const el = document.getElementById('body');
+  const finish = () => { stop(); playing = false; el.style.whiteSpace = ''; el.innerHTML = paras(p.body, seed); button.textContent = 'Watch him write it'; };
+  button.onclick = async () => {
+    if (playing) return finish();
+    const rec = await store.rec(p.id);
+    if (!rec.length || !button.isConnected) return;
+    stop(); playing = true; button.textContent = 'Skip';
+    replay(rec, el, finish);
+  };
 }
 
 /* ---------- pages ---------- */
@@ -171,13 +191,7 @@ async function pane(num) {
       ${owner ? `<a class="btn" href="#/write/${p.id}">Edit</a><button id="again">I changed my mind</button>` : ''}
     </div>
     <div class="row">${older ? `<a class="btn" href="#/pane/${older.num}">Older</a>` : ''}${newer ? `<a class="btn" href="#/pane/${newer.num}">Newer</a>` : ''}</div>`;
-  const w = document.getElementById('watch');
-  if (w) w.onclick = async () => {
-    const rec = await store.rec(p.id), el = document.getElementById('body');
-    if (!rec.length) return;
-    stop(); w.disabled = true;
-    replay(rec, el, () => { el.style.whiteSpace = ''; el.innerHTML = paras(p.body, p.num); w.disabled = false; });
-  };
+  watcher(document.getElementById('watch'), p, p.num);
   const a = document.getElementById('again');
   if (a) a.onclick = () => draft({title: p.title, parent_id: p.id});
   let x = null;
@@ -214,13 +228,7 @@ async function about() {
     <p class="muted">Sklo (скло) is the Ukrainian word for glass.</p>`) +
     `<div class="row">${p && p.has_replay && p.share_replay ? '<button id="watch">Watch him write it</button>' : ''}
     ${owner ? (p ? `<a class="btn" href="#/write/${p.id}">Edit</a>` : '<button id="make">Write the About pane</button>') : ''}</div>`;
-  const w = document.getElementById('watch');
-  if (w) w.onclick = async () => {
-    const rec = await store.rec(p.id), el = document.getElementById('body');
-    if (!rec.length) return;
-    stop(); w.disabled = true;
-    replay(rec, el, () => { el.style.whiteSpace = ''; el.innerHTML = paras(p.body, 5); w.disabled = false; });
-  };
+  watcher(document.getElementById('watch'), p, 5);
   const m = document.getElementById('make');
   if (m) m.onclick = () => draft({title: 'About', is_about: true});
 }
@@ -243,7 +251,9 @@ function signIn() {
     e.preventDefault();
     const {error} = await db.auth.signInWithPassword({email: document.getElementById('m').value, password: document.getElementById('pw').value});
     if (error) { document.getElementById('err').textContent = error.message; return; }
-    await whoAmI(); route();
+    await whoAmI();
+    if (!owner) { document.getElementById('err').textContent = 'Signed in, but this account is not set as the owner in Supabase.'; return; }
+    route();
   };
 }
 
