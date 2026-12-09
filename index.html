@@ -129,6 +129,57 @@ main.wide{max-width:1120px}
 .plain p{margin:14px 0 0;line-height:1.55}
 .plain h2+p{margin-top:0;font-size:18px;color:#cfe4ff}
 
+/* ---- structure, contents, blocks, editor ---- */
+.etched h2,.etched h3,.etched h4{position:relative;font-weight:400;scroll-margin-top:90px;padding-right:30px}
+.etched h2{padding-bottom:12px}
+.etched h2::after{content:'';position:absolute;left:0;right:6%;bottom:0;height:1px;background:linear-gradient(90deg,rgba(225,245,255,.95),rgba(140,196,255,.4) 60%,transparent);box-shadow:0 1px 0 rgba(3,14,36,.95);transform:rotate(-.3deg)}
+.etched h3{font-size:clamp(23px,3.8vw,28px);line-height:1.25;margin:26px 0 10px;padding-left:24px}
+.etched h3::before{content:'';position:absolute;left:0;top:.42em;width:11px;height:15px;background:linear-gradient(150deg,#fff,#5a9de6);clip-path:polygon(45% 0,100% 62%,28% 100%,0 40%)}
+.etched h4{font-size:19px;font-variant:small-caps;letter-spacing:.07em;color:#bfe0ff;margin:22px 0 8px}
+button.anchor{position:absolute;left:-30px;top:.3em;width:24px;height:24px;min-height:0;padding:0;border:0;background:none;justify-content:center;opacity:0;transition:opacity .2s}
+button.anchor:hover{background:none}
+button.anchor i{width:10px;height:14px;background:linear-gradient(150deg,#fff,#5a9de6);clip-path:polygon(45% 0,100% 62%,28% 100%,0 40%)}
+.etched :is(h2,h3,h4):hover .anchor,button.anchor:focus-visible,button.anchor.copied{opacity:1}
+button.anchor.copied::after{content:'copied';position:absolute;left:28px;top:0;font-size:14px;font-style:italic;white-space:nowrap;color:#cfe6ff}
+@media (hover:none){button.anchor{opacity:.55}}
+@media (max-width:520px){button.anchor{left:auto;right:0}button.anchor.copied::after{left:auto;right:28px}}
+.etched ol{margin:0 0 18px;padding-left:36px;font-size:clamp(20px,3.4vw,24px)}.etched ol li{margin-bottom:6px;padding-left:4px}
+.etched ol li::marker{color:#8cc4ff;font-style:italic}
+.etched ul.checks{list-style:none;padding-left:0}
+.etched ul.checks li{position:relative;padding-left:36px}
+.etched ul.checks li::before{content:'';position:absolute;left:2px;top:.3em;width:17px;height:17px;border:1.5px solid #bfe0ff;border-radius:3px 6px 3px 5px;background:rgba(150,205,255,.1)}
+.etched ul.checks li.done{color:#9fbfe0}
+.etched ul.checks li.done::before{background:linear-gradient(150deg,#fff,#5a9de6);box-shadow:0 0 9px rgba(140,200,255,.85)}
+.callout{margin:6px 0 20px;padding:14px 22px 15px 24px;font-size:clamp(18px,3vw,21px);line-height:1.5;background:linear-gradient(150deg,rgba(215,240,255,.27),rgba(90,160,235,.12) 55%,rgba(190,225,255,.18));box-shadow:inset 3px 0 0 rgba(225,245,255,.85);clip-path:polygon(0 6%,98% 0,100% 88%,95% 100%,2% 96%);transform:rotate(-.3deg);text-shadow:none}
+.callout b{display:block;font-weight:400;font-style:italic;font-size:.82em;letter-spacing:.06em;color:#bfe0ff;margin-bottom:2px}
+.callout.tip{background:linear-gradient(150deg,rgba(150,240,235,.27),rgba(30,150,196,.14) 55%,rgba(150,230,240,.18));box-shadow:inset 3px 0 0 #9ff0e8}.callout.tip b{color:#9ff0e8}
+.callout.warn{background:linear-gradient(150deg,rgba(205,195,255,.3),rgba(110,90,230,.17) 55%,rgba(205,195,255,.2));box-shadow:inset 3px 0 0 #d4ccff}.callout.warn b{color:#d4ccff}
+.etched p.pull{margin:26px 3% 28px;padding:20px 8px;text-align:center;font-style:italic;font-size:clamp(25px,4.8vw,36px);line-height:1.25;color:#fff;text-shadow:0 0 10px rgba(140,200,255,.7),0 0 26px rgba(90,160,235,.5);border-top:1px solid rgba(215,240,255,.7);border-bottom:1px solid rgba(215,240,255,.7);background:linear-gradient(90deg,transparent,rgba(150,205,255,.12),transparent)}
+.etched code{font:.84em/1.4 ui-monospace,'SF Mono',Menlo,Consolas,monospace;padding:1px 7px;border-radius:5px;background:rgba(150,205,255,.17);text-shadow:none}
+.etched pre.code{margin:4px 0 22px;padding:16px 20px;overflow-x:auto;background:linear-gradient(150deg,rgba(2,10,28,.72),rgba(10,32,70,.6));box-shadow:inset 0 0 0 1px rgba(190,225,255,.4);clip-path:polygon(0 4%,99% 0,100% 94%,97% 100%,1% 98%);font-size:16px;line-height:1.5;text-shadow:none;white-space:pre;overflow-wrap:normal}
+.etched pre.code code{padding:0;background:none;font-size:inherit;white-space:pre;overflow-wrap:normal}
+.sub{margin:-6px 0 6px;font-size:clamp(20px,3.6vw,26px);font-style:italic;color:#cfe6ff}
+.facts{margin:6px 0 4px;font-size:17px;font-style:italic;color:#a9c9ee}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.tags a{padding:2px 14px 3px;font-size:16px;text-decoration:none;color:#e6f2ff;background:linear-gradient(150deg,rgba(215,240,255,.3),rgba(90,160,235,.16));clip-path:polygon(0 12%,95% 0,100% 80%,92% 100%,4% 92%)}
+.tags a:hover{background:rgba(150,205,255,.45)}.tags a span{opacity:.6;font-size:.85em}
+.toc{margin:16px 0 22px;font-size:18px}
+.toc summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;min-height:44px;font-style:italic;color:#cfe6ff}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::before{content:'';width:10px;height:14px;background:linear-gradient(150deg,#fff,#5a9de6);clip-path:polygon(45% 0,100% 62%,28% 100%,0 40%);transition:transform .25s}
+.toc[open] summary::before{transform:rotate(90deg)}
+.toc ol{list-style:none;margin:6px 0 0;padding:2px 0 2px 16px;border-left:1px solid rgba(190,225,255,.55)}
+.toc a{display:block;position:relative;padding:5px 0 5px 14px;text-decoration:none;color:#cfe4ff}
+.toc a::before{content:'';position:absolute;left:-20px;top:50%;width:7px;height:7px;margin-top:-3px;background:#8cc4ff;transform:rotate(45deg) scale(.6);opacity:.55;transition:transform .2s,opacity .2s}
+.toc a.on{color:#fff;text-shadow:0 0 10px #8cc4ff}.toc a.on::before{opacity:1;transform:rotate(45deg) scale(1.15);box-shadow:0 0 8px #bfe0ff}
+.toc li.v3 a{padding-left:30px;font-size:.93em}.toc li.v4 a{padding-left:46px;font-size:.86em}
+.toc.side{display:none}
+@media (min-width:1360px){.toc.inpost{display:none}.toc.side{display:block;position:fixed;z-index:2;left:16px;top:130px;width:226px;max-height:66vh;overflow:auto;padding:4px 8px;font-size:16px;text-shadow:0 0 6px #02060f,0 0 14px #02060f}.toc.side>.muted{margin:0 0 6px 8px}}
+.fields input{font-size:20px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.sheet h3{font-size:19px;font-style:italic;font-weight:400;color:#a9c9ee;margin:18px 0 8px}
+.list .tb{flex:1 1 240px;min-width:0}.list .tb a.t{display:block}
+
 /* ---- glass effects ---- */
 .row{position:relative;z-index:2}
 .l1,.l2,.l3{animation-timing-function:ease-in-out}
@@ -209,14 +260,20 @@ const local = () => { try { return JSON.parse(localStorage.getItem(KEY)) || samp
 function keep(rows) { localStorage.setItem(KEY, JSON.stringify(rows)); }
 const check = ({data, error}) => { if (error) throw error; return data; };
 
-// "later" is a newer column. If the database does not have it yet, the site still loads without it.
-let canLater = true, ALL = [];
+// Newer columns. If the database lacks one, the site still loads without it.
+const EXTRA = ['later', 'subtitle', 'summary', 'tags', 'edited_at'];
+let extras = EXTRA.slice(), ALL = [];
+const has = c => extras.includes(c);
 const store = {
   async all() {
     if (!LIVE) return ALL = local();
-    const ask = () => db.from('panes').select(FIELDS + (canLater ? ',later' : '')).order('created_at');
+    const ask = () => db.from('panes').select(FIELDS + extras.map(c => ',' + c).join('')).order('created_at');
     let r = await ask();
-    if (canLater && r.error?.code === '42703') { canLater = false; r = await ask(); }
+    for (let i = 0; i < EXTRA.length && r.error?.code === '42703'; i++) {
+      const c = (r.error.message.match(/\.(\w+) does not exist/) || [])[1];
+      extras = extras.filter(x => c ? x !== c : false);
+      r = await ask();
+    }
     return ALL = check(r);
   },
   async thoughts(id, change) {
@@ -235,7 +292,7 @@ const store = {
     return check(await db.from('panes').select('rec').eq('id', id).single()).rec || [];
   },
   async save(row) {
-    if (LIVE) return check(await db.from('panes').upsert(row));
+    if (LIVE) { const r = {...row}; EXTRA.filter(c => !has(c)).forEach(c => delete r[c]); return check(await db.from('panes').upsert(r)); }
     const rows = local().slice(), i = rows.findIndex(p => p.id === row.id);
     if (i < 0) rows.push(row); else rows[i] = {...rows[i], ...row};
     keep(rows);
@@ -254,7 +311,7 @@ function rough(text, seed) {
   return text.split(/(\s+)/).map(part => /^\s*$/.test(part) ? part :
     '<span class="w">' + Array.from(part).map(c => `<i style="transform:translateY(${((r()-.5)*2.6).toFixed(1)}px) rotate(${((r()-.5)*6).toFixed(1)}deg);opacity:${(1-r()*.18).toFixed(2)}">${esc(c)}</i>`).join('') + '</span>').join('');
 }
-const MARKS = /\[([^\]]+)\]\((https?:\/\/[^\s)]+|#\/pane\/\d+)\)|\|\|(.+?)\|\||\*\*(.+?)\*\*|~~(.+?)~~|==(.+?)==|\{\{(.+?)\}\}|\*(.+?)\*/g;
+const MARKS = /\[([^\]]+)\]\((https?:\/\/[^\s)]+|#\/pane\/\d+)\)|\|\|(.+?)\|\||\*\*(.+?)\*\*|~~(.+?)~~|==(.+?)==|\{\{(.+?)\}\}|`(.+?)`|\*(.+?)\*/g;
 // A link to one of your own panes, written short or as the full address.
 const OWN = /^(?:https?:\/\/(?:www\.)?sklo\.blog\/?)?#\/pane\/(\d+)$/;
 const paneByNum = n => published(ALL).find(p => p.num === n);
@@ -263,7 +320,7 @@ function inline(text, seed) {
   let out = '', last = 0;
   for (const m of text.matchAll(MARKS)) {
     out += rough(text.slice(last, m.index), seed + last);
-    const [all, label, url, secret, bold, struck, glow, note, slant] = m, n = seed + m.index + 3;
+    const [all, label, url, secret, bold, struck, glow, note, code, slant] = m, n = seed + m.index + 3;
     const own = url && url.match(OWN);
     if (own) out += `<a class="ref" href="#/pane/${+own[1]}" data-pane="${+own[1]}">${inline(label, n)}</a>`;
     else if (url) out += `<a href="${esc(url)}" target="_blank" rel="noopener">${inline(label, n)}</a>`;
@@ -272,33 +329,51 @@ function inline(text, seed) {
     else if (bold) out += `<strong>${inline(bold, n)}</strong>`;
     else if (struck) out += `<s>${inline(struck, n)}</s>`;
     else if (glow) out += `<mark>${inline(glow, n)}</mark>`;
+    else if (code) out += `<code>${esc(code)}</code>`;
     else out += `<em>${inline(slant, n)}</em>`;
     last = m.index + all.length;
   }
   return out + rough(text.slice(last), seed + last);
 }
-function paras(body, seed) {
-  let out = '', list = false;
+function paras(body, seed, o = {}) {
+  let out = '', list = '', fence = null;
+  const sl = slugger(), close = () => { if (list) { out += list === 'ol' ? '</ol>' : '</ul>'; list = ''; } };
+  const LABEL = {note: 'Note', tip: 'Tip', warn: 'Careful'}, CHECK = /^- \[([ xX])\] (.*)$/;
   body.split('\n').forEach((line, i) => {
-    const n = seed + i * 700, item = line.startsWith('- ');
-    if (list && !item) { out += '</ul>'; list = false; }
+    const n = seed + i * 700;
+    if (line.trim().startsWith('```')) {
+      if (fence === null) { close(); fence = []; } else { out += `<pre class="code"><code>${esc(fence.join('\n'))}</code></pre>`; fence = null; }
+      return;
+    }
+    if (fence !== null) { fence.push(line); return; }
+    const c = line.match(CHECK), item = c ? 'cl' : line.startsWith('- ') ? 'ul' : /^\d{1,2}\. /.test(line) ? 'ol' : '';
+    if (list && list !== item) close();
     if (!line.trim()) return;
-    const old = line.match(/^>> (\d+) \| (.+)$/);
+    if (item) {
+      if (!list) { out += item === 'ol' ? '<ol>' : item === 'cl' ? '<ul class="checks">' : '<ul>'; list = item; }
+      out += item === 'cl' ? `<li${c[1] !== ' ' ? ' class="done"' : ''}>${inline(c[2], n)}</li>` : `<li>${inline(line.replace(item === 'ol' ? /^\d{1,2}\. / : /^- /, ''), n)}</li>`;
+      return;
+    }
+    const old = line.match(/^>> (\d+) \| (.+)$/), h = line.match(/^(#{2,4}) (.*)$/), call = line.match(/^!(note|tip|warn) (.*)$/), pull = line.match(/^\^\^ (.*)$/);
     if (old) {
       const src = paneByNum(+old[1]);
       out += `<blockquote class="past"><p>${rough(old[2], n)}</p><a class="ref" href="#/pane/${+old[1]}" data-pane="${+old[1]}">me, in sklo ${pad(+old[1])}${src ? ', ' + day(src.published_at) : ''}</a></blockquote>`;
-      return;
+    } else if (h) {
+      const s = sl(plain(h[2]).trim()), L = h[1].length;
+      out += `<h${L} data-s="${esc(s)}">${inline(h[2], n)}${o.anchors ? `<button type="button" class="anchor" data-href="#/pane/${o.num}/${encodeURIComponent(s)}" aria-label="Copy link to this section"><i></i></button>` : ''}</h${L}>`;
     }
-    if (item) { if (!list) { out += '<ul>'; list = true; } out += `<li>${inline(line.slice(2), n)}</li>`; }
     else if (line.trim() === '---') out += '<hr>';
-    else if (line.startsWith('## ')) out += `<h2>${inline(line.slice(3), n)}</h2>`;
+    else if (call) out += `<div class="callout ${call[1]}"><b>${LABEL[call[1]]}</b><span>${inline(call[2], n)}</span></div>`;
+    else if (pull) out += `<p class="pull">${inline(pull[1], n)}</p>`;
     else if (line.startsWith('> ')) out += `<blockquote>${inline(line.slice(2), n)}</blockquote>`;
     else out += `<p>${inline(line, n)}</p>`;
   });
-  return out + (list ? '</ul>' : '');
+  if (fence !== null) out += `<pre class="code"><code>${esc(fence.join('\n'))}</code></pre>`;
+  close();
+  return out;
 }
 // Text without the marks, and without anything written in hidden ink.
-const plain = t => t.replace(/\{\{.+?\}\}/g, '').replace(/^>> \d+ \| /gm, '').replace(/\|\|.+?\|\|/g, '...').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*|~~|==|\*/g, '').replace(/^(## |> |- |---)/gm, '');
+const plain = t => t.replace(/\{\{.+?\}\}/g, '').replace(/^>> \d+ \| /gm, '').replace(/\|\|.+?\|\|/g, '...').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*|~~|==|\*/g, '').replace(/^(#{2,4} |> |- \[[ xX]\] |- |\d{1,2}\. |\^\^ |!(?:note|tip|warn) |---|```.*$)/gm, '').replace(/`/g, '');
 const mask = t => t.replace(/\|\|([^\n]*?)(\|\||$)/gm, (m, x, end) => '||' + x.replace(/\S/g, '•') + end);
 const reveal = e => { const x = e.target.closest('.ink'); if (x && (e.type === 'click' || e.key === 'Enter')) x.classList.add('shown'); };
 document.addEventListener('click', reveal); document.addEventListener('keydown', reveal);
@@ -626,6 +701,48 @@ const noPaste = (el, say) => {
   el.onbeforeinput = e => { if (e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop') no(e); };
 };
 
+/* ---------- sections, contents, tags ---------- */
+const slugger = () => {
+  const seen = {};
+  return t => {
+    const s = t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'section';
+    const n = seen[s] = (seen[s] || 0) + 1;
+    return n > 1 ? s + '-' + n : s;
+  };
+};
+function outline(body) {
+  const sl = slugger(), out = [];
+  let fence = false;
+  for (const line of body.split('\n')) {
+    if (line.trim().startsWith('```')) { fence = !fence; continue; }
+    const m = !fence && line.match(/^(#{2,4}) (.*)$/);
+    if (m) { const t = plain(m[2]).trim(); out.push({level: m[1].length, text: t || 'Section', slug: sl(t)}); }
+  }
+  return out;
+}
+const tagOf = t => t.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-').slice(0, 24);
+const parseTags = s => [...new Set(s.split(',').map(tagOf).filter(Boolean))].slice(0, 8);
+const dec = s => { try { return decodeURIComponent(s || ''); } catch { return s || ''; } };
+let spy = null, lockSlug = '';
+['wheel', 'touchmove', 'keydown'].forEach(ev => addEventListener(ev, () => { lockSlug = ''; }, {passive: true}));
+document.addEventListener('click', e => {
+  const go = e.target.closest('a[data-go]');
+  if (go) {
+    e.preventDefault();
+    const t = document.querySelector(`#body [data-s="${CSS.escape(go.dataset.go)}"]`);
+    if (t) { t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); history.replaceState(null, '', go.getAttribute('href')); }
+    lockSlug = go.dataset.go; if (spy) spy();
+    const d = go.closest('details'); if (d && innerWidth < 700) d.open = false;
+    return;
+  }
+  const c = e.target.closest('button.anchor');
+  if (c) {
+    const url = location.origin + location.pathname + c.dataset.href;
+    const done = () => { c.classList.add('copied'); setTimeout(() => c.classList.remove('copied'), 1400); };
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(done, () => prompt('Copy this link', url));
+  }
+});
+
 /* ---------- replay: each step is [wait, position, removed, added] ---------- */
 function step(before, after, wait) {
   let a = 0, b = 0;
@@ -673,7 +790,7 @@ const INTRO = `<div class="intro"><h1>A blog written on glass.</h1>
 async function home() {
   const list = published(await store.all()).reverse(), [p, ...older] = list;
   if (!p) { app.innerHTML = `<div class="home">${INTRO}<p class="doorway muted">The first post is still blank.</p></div>`; return; }
-  const text = firstLine(p);
+  const text = p.summary || firstLine(p);
   app.innerHTML = `<div class="home">${INTRO}
     <div class="doorway" id="doorway">
       <div class="door" id="door"><div class="slab"><a class="inside" href="#/pane/${p.num}">
@@ -685,7 +802,7 @@ async function home() {
       <div class="under-door"><div class="muted">Newest post: ${esc(p.title)}</div><button type="button" id="turn" aria-expanded="false">Turn it to read</button></div>
     </div>
     <div class="older">${older.length ? '<h2>Older posts</h2>' : ''}
-      ${older.slice(0, 4).map(x => `<a href="#/pane/${x.num}"><span>${pad(x.num)}</span><span><b>${esc(x.title)}</b><small>${esc(firstLine(x))}</small></span></a>`).join('')}
+      ${older.slice(0, 4).map(x => `<a href="#/pane/${x.num}"><span>${pad(x.num)}</span><span><b>${esc(x.title)}</b><small>${esc(x.summary || firstLine(x))}</small></span></a>`).join('')}
       <a class="all" href="#/archive">All posts in the library</a></div>
   </div>`;
   const doorway = document.getElementById('doorway'), button = document.getElementById('turn');
@@ -710,8 +827,14 @@ async function pane(num) {
   const under = list.find(x => x.id === p.parent_id), over = list.find(x => x.parent_id === p.id);
   const older = list[i-1], newer = list[i+1];
   const back = list.filter(x => x.id !== p.id && cites(x, p.num));
-  app.innerHTML = glass(`<div class="meta"><span>sklo ${pad(p.num)}</span><span>${day(p.published_at)}</span></div>
-      <h1 class="etched">${rough(p.title, p.num)}</h1><div class="etched" id="body">${paras(p.body, p.num)}</div>
+  const words = plain(everything(p)).split(/\s+/).filter(Boolean).length, edited = p.edited_at && day(p.edited_at) !== day(p.published_at);
+  const facts = `${Math.max(1, Math.round(words / 200))} min read${edited ? ' · edited ' + day(p.edited_at) : ''}`;
+  const chips = (p.tags || []).length ? `<div class="tags">${p.tags.map(t => `<a href="#/tag/${encodeURIComponent(t)}">${esc(t)}</a>`).join('')}</div>` : '';
+  const heads0 = outline(p.body);
+  const toc = heads0.length >= 3 ? `<ol>${heads0.map(h => `<li class="v${h.level}"><a href="#/pane/${p.num}/${encodeURIComponent(h.slug)}" data-go="${esc(h.slug)}">${esc(h.text)}</a></li>`).join('')}</ol>` : '';
+  app.innerHTML = (toc ? `<nav class="toc side" aria-label="Contents"><div class="muted">Contents</div>${toc}</nav>` : '') + glass(`<div class="meta"><span>sklo ${pad(p.num)}</span><span>${day(p.published_at)}</span></div>
+      <h1 class="etched">${rough(p.title, p.num)}</h1>${p.subtitle ? `<p class="sub etched">${rough(p.subtitle, p.num + 9)}</p>` : ''}
+      <div class="facts">${facts}</div>${chips}${toc ? `<details class="toc inpost"><summary>Contents</summary>${toc}</details>` : ''}<div class="etched" id="body">${paras(p.body, p.num, {anchors: true, num: p.num})}</div>
       <div id="thoughts">${thoughtsHtml(p.later, owner)}</div><div id="composer"></div>
       ${back.length ? `<div class="mentions"><span class="muted">Mentioned in</span>${back.map(x => `<a class="ref" href="#/pane/${x.num}" data-pane="${x.num}">sklo ${pad(x.num)}. ${esc(x.title)}</a>`).join('')}</div>` : ''}`, under ? 'under' : '') +
     `<div class="row">
@@ -725,8 +848,15 @@ async function pane(num) {
   const a = document.getElementById('again');
   if (a) a.onclick = () => draft({title: p.title, parent_id: p.id});
   if (owner) laterThoughts(p);
+  const heads = [...app.querySelectorAll('#body [data-s]')];
+  if (heads.length) {
+    const links = [...app.querySelectorAll('.toc a[data-go]')];
+    spy = () => { let cur = ''; for (const h of heads) if (h.getBoundingClientRect().top <= 140) cur = h.dataset.s; cur = lockSlug || cur; links.forEach(a => a.classList.toggle('on', a.dataset.go === cur)); };
+    addEventListener('scroll', spy, {passive: true}); spy();
+  }
+  const dt = app.querySelector('details.toc'); if (dt && innerWidth >= 700) dt.open = true;
   let x = null;
-  app.ontouchstart = e => x = e.target.closest('textarea, input') ? null : [e.touches[0].clientX, e.touches[0].clientY];
+  app.ontouchstart = e => x = e.target.closest('textarea, input, pre') ? null : [e.touches[0].clientX, e.touches[0].clientY];
   app.ontouchend = e => {
     if (!x) return;
     const dx = e.changedTouches[0].clientX - x[0], dy = e.changedTouches[0].clientY - x[1];
@@ -747,7 +877,7 @@ function laterThoughts(p) {
     try { show(await store.thoughts(p.id, all => all.filter(x => x.at !== gone.at))); } catch (err) { alert('Not removed: ' + err.message); }
   };
   const open = () => {
-    if (!canLater) { alert('The database needs one new column first. Run the SQL line for "later" in Supabase, then reload.'); return; }
+    if (!has('later')) { alert('The database needs one new column first. Run the SQL line for "later" in Supabase, then reload.'); return; }
     box.innerHTML = `<section class="thought"><textarea id="more" placeholder="What do you think now?" aria-label="Your new thought"></textarea>
       <p class="muted" id="moreState"></p><div class="row"><button type="button" id="moreAdd">Add it</button><button type="button" class="small" id="moreLink">Link a pane</button><button type="button" class="small" id="moreCancel">Cancel</button></div></section>`;
     const text = document.getElementById('more'), state = document.getElementById('moreState');
@@ -769,24 +899,34 @@ function laterThoughts(p) {
     text.focus();
   };
   button.onclick = open;
-  if (localStorage.getItem(kept) && canLater) open();
+  if (localStorage.getItem(kept) && has('later')) open();
 }
 
+const listItem = p => `<li><div class="tb"><a class="t" href="#/pane/${p.num}">${esc(p.title)}</a>${p.summary ? `<div class="muted">${esc(p.summary)}</div>` : ''}</div><span class="muted">sklo ${pad(p.num)}, ${day(p.published_at)}</span></li>`;
 async function archive() {
-  const list = published(await store.all()).reverse();
-  app.innerHTML = '<h1>Library</h1><input id="q" type="search" placeholder="Search every pane" aria-label="Search every pane"><div id="found"></div>';
+  const list = published(await store.all()).reverse(), count = {};
+  list.forEach(p => (p.tags || []).forEach(t => count[t] = (count[t] || 0) + 1));
+  const tags = Object.entries(count).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  app.innerHTML = '<h1>Library</h1><input id="q" type="search" placeholder="Search every pane" aria-label="Search every pane">' +
+    (tags.length ? `<div class="tags">${tags.map(([t, n]) => `<a href="#/tag/${encodeURIComponent(t)}">${esc(t)} <span>${n}</span></a>`).join('')}</div>` : '') + '<div id="found"></div>';
   const draw = q => {
-    const hits = list.filter(p => (p.title + ' ' + plain(everything(p).replace(/\{\{|\}\}/g, ' '))).toLowerCase().includes(q.toLowerCase()));
+    const hits = list.filter(p => [p.title, p.subtitle, p.summary, (p.tags || []).join(' '), plain(everything(p).replace(/\{\{|\}\}/g, ' '))].join(' ').toLowerCase().includes(q.toLowerCase()));
     let year = '', html = '';
     for (const p of hits) {
       const y = new Date(p.published_at).getFullYear();
       if (y !== year) { html += `${year ? '</ul>' : ''}<h2>${y}</h2><ul class="list">`; year = y; }
-      html += `<li><a class="t" href="#/pane/${p.num}">${esc(p.title)}</a><span class="muted">sklo ${pad(p.num)}, ${day(p.published_at)}</span></li>`;
+      html += listItem(p);
     }
     document.getElementById('found').innerHTML = html ? html + '</ul>' : '<p class="muted">No pane says that.</p>';
   };
   document.getElementById('q').oninput = e => draw(e.target.value);
   draw('');
+}
+
+async function tagPage(tag) {
+  const list = published(await store.all()).filter(p => (p.tags || []).includes(tag)).reverse();
+  app.innerHTML = `<h1>${esc(tag)}</h1><p class="muted">${list.length} ${list.length === 1 ? 'pane' : 'panes'} with this tag. <a href="#/archive">The whole library</a></p>
+    <ul class="list">${list.map(listItem).join('')}</ul>`;
 }
 
 const mail = () => `<a href="mailto:${esc(CONTACT_EMAIL)}">${esc(CONTACT_EMAIL)}</a>`;
@@ -822,7 +962,7 @@ function broken() {
 
 /* ---------- desk ---------- */
 async function draft(extra) {
-  const row = {id: uid(), num: null, title: '', body: '', rec: [], status: 'draft', parent_id: null, is_about: false, has_replay: false, share_replay: true, created_at: new Date().toISOString(), published_at: null, deleted_at: null, ...extra};
+  const row = {id: uid(), num: null, title: '', body: '', rec: [], status: 'draft', parent_id: null, is_about: false, has_replay: false, share_replay: true, created_at: new Date().toISOString(), published_at: null, deleted_at: null, subtitle: '', summary: '', tags: [], edited_at: null, ...extra};
   try { await store.save(row); location.hash = '#/write/' + row.id; } catch (e) { alert('Could not create the pane: ' + e.message); }
 }
 
@@ -855,7 +995,7 @@ async function desk() {
     group('Hidden', p => !p.deleted_at && p.status === 'hidden') + group('Bin, kept for 30 days', p => p.deleted_at);
   document.getElementById('new').onclick = () => draft({});
   document.getElementById('down').onclick = () => {
-    const text = rows.slice().reverse().filter(p => !p.deleted_at).map(p => `# ${p.title || 'Untitled'}\n\n${p.num ? 'sklo ' + pad(p.num) + ', ' + day(p.published_at) : p.status}\n\n${p.body}\n${(p.later || []).map(x => `\nAdded ${day(x.at)}: ${x.text}\n`).join('')}`).join('\n---\n\n');
+    const text = rows.slice().reverse().filter(p => !p.deleted_at).map(p => `# ${p.title || 'Untitled'}\n\n${p.subtitle ? p.subtitle + '\n\n' : ''}${(p.tags || []).length ? 'Tags: ' + p.tags.join(', ') + '\n\n' : ''}${p.num ? 'sklo ' + pad(p.num) + ', ' + day(p.published_at) : p.status}\n\n${p.body}\n${(p.later || []).map(x => `\nAdded ${day(x.at)}: ${x.text}\n`).join('')}`).join('\n---\n\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([text], {type: 'text/markdown'})); a.download = 'sklo.md'; a.click();
   };
@@ -873,7 +1013,7 @@ async function desk() {
   });
 }
 
-const TOOLS = [['bold','<b>Bold</b>'],['slant','<i>Italic</i>'],['head','Heading'],['quote','Quote'],['list','List'],['rule','Divider'],['struck','<s>Strike</s>'],['glow','Glow'],['ink','Hidden ink'],['note','Side note'],['link','Link'],['ref','Link a pane'],['past','Quote yourself'],['preview','Preview']];
+const TOOLS = [['bold','<b>Bold</b>'],['slant','<i>Italic</i>'],['head','Heading'],['quote','Quote'],['list','List'],['link','Link'],['insert','+ Insert'],['preview','Preview']];
 
 async function write(id) {
   if (!owner) return signIn();
@@ -884,16 +1024,24 @@ async function write(id) {
   const recording = p.rec.length > 0 || p.body === '';
   app.innerHTML = glass(`<div class="meta"><span>${p.num ? 'sklo ' + pad(p.num) : 'Draft'}</span><span id="state"></span></div>
     <input id="title" placeholder="Name this pane" aria-label="Title" style="font-size:34px">
+    <div class="fields">${has('subtitle') ? '<input id="subtitle" placeholder="Subtitle (optional)" aria-label="Subtitle">' : ''}${has('summary') ? '<input id="summary" placeholder="Summary line (optional)" aria-label="Summary">' : ''}${has('tags') ? '<input id="tags" placeholder="Tags, separated by commas (optional)" aria-label="Tags">' : ''}</div>
     <div class="tools" id="tools">${TOOLS.map(([id, name]) => `<button type="button" class="small" data-tool="${id}">${name}</button>`).join('')}</div>
     <div class="etched" id="preview" hidden></div>
     <textarea id="text" placeholder="Type. Mistakes stay in the replay." aria-label="Your text"></textarea>
-    <label class="check"><input type="checkbox" id="share"> Publish the replay (readers see what you typed and deleted). Unticked, it is erased on publishing.</label>`, p.parent_id ? 'under' : '') +
+    <label class="check"><input type="checkbox" id="share"> Publish the replay (readers see what you typed and deleted). Unticked, it is erased on publishing.</label>
+    <p class="muted" id="count"></p>`, p.parent_id ? 'under' : '') +
     `<div class="row"><button id="go">${isDraft ? 'Etch it' : 'Save changes'}</button><a class="btn" href="#/desk">Back to desk</a></div>`;
-  const title = document.getElementById('title'), text = document.getElementById('text'), share = document.getElementById('share'), state = document.getElementById('state');
+  const title = document.getElementById('title'), text = document.getElementById('text'), share = document.getElementById('share'), state = document.getElementById('state'), count = document.getElementById('count');
+  const subIn = document.getElementById('subtitle'), sumIn = document.getElementById('summary'), tagIn = document.getElementById('tags');
   title.value = p.title; text.value = p.body; share.checked = p.share_replay;
+  if (subIn) subIn.value = p.subtitle || ''; if (sumIn) sumIn.value = p.summary || ''; if (tagIn) tagIn.value = (p.tags || []).join(', ');
   let last = Date.now(), dirty = false, timer = null, queue = Promise.resolve();
   // "later" is saved only from the pane page, so editing never overwrites it.
-  const collect = () => { const {later, ...rest} = p; return {...rest, title: title.value, body: text.value, share_replay: share.checked, has_replay: p.rec.length > 0}; };
+  const collect = () => {
+    const {later, ...rest} = p, row = {...rest, title: title.value, body: text.value, share_replay: share.checked, has_replay: p.rec.length > 0};
+    if (subIn) row.subtitle = subIn.value.trim(); if (sumIn) row.summary = sumIn.value.trim(); if (tagIn) row.tags = parseTags(tagIn.value);
+    return row;
+  };
   const save = row => (queue = queue.catch(() => {}).then(() => store.save(row)));
   const flush = async () => {
     clearTimeout(timer);
@@ -905,47 +1053,94 @@ async function write(id) {
     dirty = true; state.textContent = isDraft ? 'Writing' : 'Not saved yet';
     clearTimeout(timer); timer = setTimeout(flush, 900);
   };
+  const tally = () => { const n = plain(text.value).split(/\s+/).filter(Boolean).length; count.textContent = n + ' words, ' + Math.max(1, Math.round(n / 200)) + ' min read'; };
+  tally();
   text.oninput = () => {
     const now = Date.now();
     if (recording) p.rec.push(step(p.body, text.value, Math.min(now - last, 5000)));
-    last = now; p.body = text.value; touched();
+    last = now; p.body = text.value; tally(); touched();
   };
-  title.oninput = share.onchange = touched;
+  for (const el of [title, subIn, sumIn, tagIn]) if (el) el.oninput = touched;
+  share.onchange = touched;
   const preview = document.getElementById('preview');
   const swap = (from, to, value, a, b) => {
     text.setRangeText(value, from, to);
     text.focus(); text.setSelectionRange(a, b); text.oninput();
   };
+  const WRAP = {bold: '**', slant: '*', struck: '~~', glow: '==', ink: '||', icode: '`'};
+  const LINE = {h2: '## ', h3: '### ', h4: '#### ', quote: '> ', list: '- ', ol: '1. ', check: '- [ ] ', cnote: '!note ', ctip: '!tip ', cwarn: '!warn ', pull: '^^ '};
+  const OLD = /^(#{2,4} |> |- \[[ xX]\] |- |\d{1,2}\. |\^\^ |!(?:note|tip|warn) )/;
+  const CYCLE = {'## ': '### ', '### ': '#### ', '#### ': ''};
+  const GROUPS = [
+    ['Headings and lists', [['h2', 'Big heading'], ['h3', 'Subheading'], ['h4', 'Small heading'], ['list', 'Bullet list'], ['ol', 'Numbered list'], ['check', 'Checklist'], ['rule', 'Divider']]],
+    ['Marks', [['struck', 'Strike'], ['glow', 'Glow'], ['ink', 'Hidden ink'], ['icode', 'Code in a line'], ['note', 'Side note']]],
+    ['Blocks', [['cnote', 'Callout: note'], ['ctip', 'Callout: tip'], ['cwarn', 'Callout: careful'], ['pull', 'Pull quote'], ['cblock', 'Code block']]],
+    ['Your own posts', [['ref', 'Link a pane'], ['past', 'Quote yourself']]]];
+  const openInsert = () => {
+    const sel = [text.selectionStart, text.selectionEnd]; // the dialog takes focus; remember where the cursor was
+    openSheet(`<h2>Insert</h2>${GROUPS.map(([g, items]) => `<h3>${g}</h3><div class="chips">${items.map(([t, n]) => `<button type="button" class="small" data-ins="${t}">${n}</button>`).join('')}</div>`).join('')}<div class="row"><button type="button" data-close>Close</button></div>`, 'Insert');
+    sheet.querySelectorAll('[data-ins]').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      const t = b.dataset.ins;
+      if (t === 'ref' || t === 'past') { text.setSelectionRange(sel[0], sel[1]); return run(t); }
+      sheet.close(); text.setSelectionRange(sel[0], sel[1]); run(t);
+    });
+  };
+  const run = tool => {
+    if (tool === 'preview') {
+      const show = preview.hidden, pb = document.querySelector('[data-tool=preview]');
+      preview.hidden = !show; text.hidden = show; pb.textContent = show ? 'Keep writing' : 'Preview';
+      if (show) preview.innerHTML = paras(text.value, p.num || 1);
+      return;
+    }
+    if (!preview.hidden) return;
+    if (tool === 'insert') return openInsert();
+    const a = text.selectionStart, b = text.selectionEnd, picked = text.value.slice(a, b);
+    if (WRAP[tool]) { const w = WRAP[tool]; return swap(a, b, w + picked + w, a + w.length, b + w.length); }
+    if (tool === 'note') return swap(b, b, '{{}}', b + 2, b + 2);
+    if (tool === 'ref') return linkPane(text, p.id, () => text.oninput());
+    if (tool === 'past') return pickPane(p.id, 'Quote yourself', src => pickSentence(src, line => {
+      const add = (a && text.value[a - 1] !== '\n' ? '\n' : '') + `>> ${src.num} | ${line}\n`;
+      swap(a, b, add, a + add.length, a + add.length);
+    }));
+    if (tool === 'rule') { const add = (a && text.value[a - 1] !== '\n' ? '\n' : '') + '---\n'; return swap(a, b, add, a + add.length, a + add.length); }
+    if (tool === 'cblock') {
+      const lead = a && text.value[a - 1] !== '\n' ? '\n' : '', add = lead + '```\n' + picked + '\n```\n';
+      return swap(a, b, add, a + lead.length + 4, a + lead.length + 4 + picked.length);
+    }
+    if (tool === 'head' || LINE[tool]) {
+      const start = text.value.lastIndexOf('\n', a - 1) + 1, old = (text.value.slice(start).match(OLD) || [''])[0];
+      const mark = tool === 'head' ? (old in CYCLE ? CYCLE[old] : '## ') : (LINE[tool] === old ? '' : LINE[tool]);
+      const d = mark.length - old.length;
+      return swap(start, start + old.length, mark, Math.max(start, a + d), Math.max(start, b + d));
+    }
+    const url = (prompt('Paste the link address (https://...)') || '').trim();
+    if (!/^(https?:\/\/[^\s)]+|#\/pane\/\d+)$/.test(url)) return;
+    const words = picked || 'link', add = `[${words}](${url})`;
+    swap(a, b, add, a + 1, a + 1 + words.length);
+  };
   document.querySelectorAll('[data-tool]').forEach(btn => {
     btn.onpointerdown = e => e.preventDefault();
-    btn.onclick = () => {
-      const tool = btn.dataset.tool;
-      if (tool === 'preview') {
-        const show = preview.hidden;
-        preview.hidden = !show; text.hidden = show; btn.textContent = show ? 'Keep writing' : 'Preview';
-        if (show) preview.innerHTML = paras(text.value, p.num || 1);
-        return;
-      }
-      if (!preview.hidden) return;
-      const a = text.selectionStart, b = text.selectionEnd, picked = text.value.slice(a, b);
-      if (tool === 'note') return swap(b, b, '{{}}', b + 2, b + 2);
-      if (tool === 'ref') return linkPane(text, p.id, () => text.oninput());
-      if (tool === 'past') return pickPane(p.id, 'Quote yourself', src => pickSentence(src, line => {
-        const add = (a && text.value[a - 1] !== '\n' ? '\n' : '') + `>> ${src.num} | ${line}\n`;
-        swap(a, b, add, a + add.length, a + add.length);
-      }));
-      const wrap = {bold: '**', slant: '*', struck: '~~', glow: '==', ink: '||'}[tool];
-      if (wrap) return swap(a, b, wrap + picked + wrap, a + wrap.length, b + wrap.length);
-      const start = text.value.lastIndexOf('\n', a - 1) + 1;
-      const mark = {head: '## ', quote: '> ', list: '- '}[tool];
-      if (mark) return swap(start, start, mark, a + mark.length, b + mark.length);
-      if (tool === 'rule') { const add = (a && text.value[a - 1] !== '\n' ? '\n' : '') + '---\n'; return swap(a, b, add, a + add.length, a + add.length); }
-      const url = (prompt('Paste the link address (https://...)') || '').trim();
-      if (!/^(https?:\/\/[^\s)]+|#\/pane\/\d+)$/.test(url)) return;
-      const words = picked || 'link', add = `[${words}](${url})`;
-      swap(a, b, add, a + 1, a + 1 + words.length);
-    };
+    btn.onclick = () => run(btn.dataset.tool);
   });
+  // Ctrl or Cmd with B, I, K; Enter keeps a list going, and ends it on an empty item.
+  text.onkeydown = e => {
+    if ((e.metaKey || e.ctrlKey) && !e.altKey) {
+      const t = {b: 'bold', i: 'slant', k: 'link'}[e.key.toLowerCase()];
+      if (t) { e.preventDefault(); run(t); }
+      return;
+    }
+    if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+    const a = text.selectionStart;
+    if (a !== text.selectionEnd) return;
+    const start = text.value.lastIndexOf('\n', a - 1) + 1, m = text.value.slice(start, a).match(/^(- \[[ xX]\] |- |(\d{1,2})\. )(.*)$/);
+    if (!m) return;
+    e.preventDefault();
+    if (!m[3].trim()) return swap(start, a, '', start, start);
+    const next = m[2] ? (+m[2] + 1) + '. ' : m[1].startsWith('- [') ? '- [ ] ' : m[1];
+    swap(a, a, '\n' + next, a + 1 + next.length, a + 1 + next.length);
+  };
+  for (const el of [title, text, subIn, sumIn, tagIn].filter(Boolean)) noPaste(el, m => state.textContent = m);
   for (const el of [title, text]) noPaste(el, m => state.textContent = m);
   document.getElementById('go').onclick = async e => {
     if (!text.value.trim()) { state.textContent = 'Type something first.'; return; }
@@ -953,6 +1148,7 @@ async function write(id) {
     const row = collect();
     row.title = row.title.trim() || 'Untitled';
     if (!share.checked) { row.rec = []; row.has_replay = false; }
+    if (!isDraft) row.edited_at = new Date().toISOString();
     if (isDraft) {
       row.status = 'published'; row.published_at = new Date().toISOString();
       if (!row.is_about) row.num = 1 + Math.max(0, ...rows.map(x => x.num || 0));
@@ -968,7 +1164,7 @@ async function write(id) {
   leave = async () => {
     removeEventListener('beforeunload', warn); document.removeEventListener('visibilitychange', hide);
     await flush();
-    if (!isDraft && dirty && confirm('Save your changes to this pane?')) await save(collect()).catch(e => alert('Not saved: ' + e.message));
+    if (!isDraft && dirty && confirm('Save your changes to this pane?')) await save({...collect(), edited_at: new Date().toISOString()}).catch(e => alert('Not saved: ' + e.message));
   };
 }
 
@@ -986,12 +1182,15 @@ async function route() {
   if (sheet.open) sheet.close();
   if (leave) { const l = leave; leave = null; await l(); }
   app.ontouchstart = app.ontouchend = null;
-  const [, page = '', arg] = location.hash.split('/');
+  if (spy) { removeEventListener('scroll', spy); spy = null; }
+  lockSlug = '';
+  const [, page = '', arg, sub] = location.hash.split('/');
   app.classList.toggle('wide', !page);
   try {
     if (!page) await home();
     else if (page === 'pane') await pane(Number(arg));
     else if (page === 'archive') await archive();
+    else if (page === 'tag') await tagPage(dec(arg));
     else if (page === 'about') await about();
     else if (page === 'privacy') privacy();
     else if (page === 'desk') await desk();
@@ -1000,7 +1199,8 @@ async function route() {
   } catch (e) {
     app.innerHTML = glass(`<h1>The glass is clouded.</h1><p>The panes could not be loaded. ${esc(e.message)}</p>`);
   }
-  scrollTo(0, 0);
+  const to = page === 'pane' && sub && document.querySelector(`#body [data-s="${CSS.escape(dec(sub))}"]`);
+  if (to) { let y = 0, e = to; while (e) { y += e.offsetTop; e = e.offsetParent; } scrollTo(0, Math.max(0, y - 90)); } else scrollTo(0, 0);
 }
 
 (async () => {
