@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>sklo</title>
-<meta name="description" content="sklo, a glass journal by Aeneas">
+<meta name="description" content="A blog written on glass, by Aeneas">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='30 28 142 146'%3E%3Cpath d='M36 36L112 30L94 104L34 122Z' fill='%235a9de6'/%3E%3Cpath d='M124 30L168 34L162 134L106 102Z' fill='%23bfe0ff'/%3E%3Cpath d='M34 134L98 114L160 146L156 170L40 172Z' fill='%232a66ac'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Old+Standard+TT:ital@0;1&display=swap">
 <style>
@@ -53,9 +53,6 @@ input::placeholder,textarea::placeholder{color:#a9c8ea}
 textarea{border:0;min-height:48vh;resize:vertical;font-size:23px;line-height:1.6}
 label.check{display:flex;gap:10px;align-items:center;font-size:17px;color:#cfe6ff;margin-top:14px}
 label.check input{width:20px;height:20px}
-.rack{display:flex;gap:9px;align-items:flex-end;overflow-x:auto;padding:30px 4px 12px;margin-top:26px}
-.slat{flex:0 0 34px;height:150px;border:1px solid rgba(190,225,255,.5);border-radius:8px 4px 10px 3px;background:linear-gradient(100deg,rgba(170,215,255,.35),rgba(40,95,170,.18));transform:skewY(-9deg);text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:14px;writing-mode:vertical-rl;transition:translate .25s}
-.slat:hover,.slat:focus-visible{translate:0 -18px;background:rgba(150,205,255,.45)}
 .list{list-style:none;padding:0;margin:0}
 .list li{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(190,225,255,.22)}
 .list a.t{text-decoration:none;font-size:23px;flex:1 1 240px}
@@ -96,8 +93,44 @@ dialog::backdrop{background:rgba(2,7,18,.6)}
 .pick{display:block;width:100%;height:auto;text-align:left;padding:12px 14px;margin-top:8px;line-height:1.4}
 @keyframes rise{from{transform:translateY(60px);opacity:0}}
 
+/* ---- homepage, letter, privacy, footer ---- */
+footer{display:flex;justify-content:space-between;gap:16px;max-width:1100px;margin:0 auto;padding:0 22px 26px;font-size:16px;color:#a9c9ee}
+main.wide{max-width:1120px}
+.home{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'intro' 'door' 'older';gap:30px;padding:20px 8px 0}
+.intro{grid-area:intro}.doorway{grid-area:door}.older{grid-area:older}
+.intro h1{margin:0;font-size:clamp(42px,6vw,62px);line-height:1.06}
+.intro p{margin:18px 0 0;font-size:clamp(19px,2.2vw,21px);line-height:1.55;color:#cfe4ff}
+.door{position:relative;display:flex;justify-content:center;height:390px;cursor:pointer}
+.slab{position:relative;width:5px;height:100%;overflow:hidden;background:linear-gradient(180deg,#fff,#8cc4ff 20%,rgba(70,140,235,.6) 80%,#cfe8ff);box-shadow:0 0 34px 6px rgba(100,175,255,.7);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.open .door{cursor:auto}
+.open .slab{width:100%;background:linear-gradient(150deg,rgba(190,225,255,.3),rgba(24,62,122,.9) 26%,rgba(14,40,86,.95) 76%,rgba(150,205,255,.3));box-shadow:0 0 30px 2px rgba(100,175,255,.7)}
+.inside{position:absolute;inset:0;display:block;padding:26px 28px;color:#e6f2ff;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.open .inside{opacity:1;visibility:visible;transition:opacity .4s .45s,visibility 0s .45s}
+.inside span{display:block;overflow-wrap:anywhere}
+.inside .when{font-size:16px;font-style:italic;color:#cfe4ff}
+.inside .name,.inside .first{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.inside .name{margin-top:14px;font-size:clamp(31px,3.6vw,38px);line-height:1.15;-webkit-line-clamp:3}
+.inside .first{margin-top:14px;font-size:clamp(19px,2.2vw,22px);line-height:1.55;-webkit-line-clamp:5}
+.inside .go{margin-top:18px;font-size:18px;text-decoration:underline}
+.sill{height:2px;background:linear-gradient(90deg,transparent,rgba(180,220,255,.9),transparent)}
+.under-door{text-align:center;padding-top:14px}
+.under-door button{margin-top:10px}
+.older h2{margin:0 0 8px;font-size:26px}
+.older a{display:flex;gap:14px;padding:13px 0;border-top:1px solid rgba(160,205,255,.28);text-decoration:none;color:#e6f2ff}
+.older a span:first-child{font-size:15px;font-style:italic;color:#8fb2da;padding-top:4px}
+.older a span:last-child{min-width:0}
+.older b{display:block;font-weight:400;font-size:21px}
+.older small{display:block;font-size:16px;color:#a9c9ee;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.older .all{display:block;text-decoration:underline;font-size:18px}
+@media (min-width:900px){.home{grid-template-columns:500px minmax(0,1fr);grid-template-areas:'intro door' 'older door';grid-template-rows:auto 1fr;column-gap:70px;padding-top:44px}.door{height:540px}}
+.sign{margin:22px 0 0;text-align:right;font-style:italic;font-size:28px}
+.plain{padding:20px 8px 0}
+.plain h2{font-size:26px;margin:28px 0 6px}
+.plain p{margin:14px 0 0;line-height:1.55}
+.plain h2+p{margin-top:0;font-size:18px;color:#cfe4ff}
+
 /* ---- glass effects ---- */
-.row,.rack{position:relative;z-index:2}
+.row{position:relative;z-index:2}
 .l1,.l2,.l3{animation-timing-function:ease-in-out}
 .l1{animation:roam1 14s ease-in-out infinite}
 .l2{animation:roam2 18s ease-in-out infinite}
@@ -143,15 +176,18 @@ body.gl{background:#030712;overflow-x:clip}
     <svg width="34" height="35" viewBox="30 28 142 146" aria-hidden="true"><path d="M36 36L112 30L94 104L34 122Z" fill="#5a9de6"/><path d="M124 30L168 34L162 134L106 102Z" fill="#bfe0ff"/><path d="M34 134L98 114L160 146L156 170L40 172Z" fill="#2a66ac"/></svg>
     <span>sklo</span><small>by Aeneas</small>
   </a>
-  <nav><a href="#/archive">Archive</a><a href="#/about">About</a><a href="#/desk" id="deskLink" hidden>Desk</a></nav>
+  <nav><a href="#/archive">Library</a><a href="#/about">About</a><a href="#/desk" id="deskLink" hidden>Desk</a></nav>
 </header>
 <div id="banner"></div>
 <main id="app"></main>
+<footer><span>sklo, by Aeneas</span><a href="#/privacy">Privacy</a></footer>
 
 <script type="module">
 /* ---------- Supabase keys go here later. Publishable key only, never the secret key. ---------- */
 const SUPABASE_URL = 'https://rtlytwdswjtderpjvqld.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_jg5Cro7QCr81oDO03UojVA_EqVHdicR';
+// Public contact address, shown on About and Privacy. Leave empty to show none. Not your sign-in email.
+const CONTACT_EMAIL = '';
 /* --------------------------------------------------------------------------------------------- */
 
 const app = document.getElementById('app');
@@ -630,14 +666,42 @@ function watcher(button, p, seed) {
 }
 
 /* ---------- pages ---------- */
+const firstLine = p => plain(p.body).split('\n').find(t => t.trim()) || '';
+const INTRO = `<div class="intro"><h1>A blog written on glass.</h1>
+  <p>I'm Aeneas. I blog about what I watch and think, so I can see how my mind changes. I type every post by hand: pasting is switched off.</p></div>`;
+
 async function home() {
-  const list = published(await store.all()), p = list.at(-1);
-  if (!p) { app.innerHTML = glass('<h1>The first pane is still blank.</h1>'); return; }
-  const first = plain(p.body).split('\n').find(t => t.trim()) || '';
-  app.innerHTML = glass(`<div class="meta"><span>sklo ${pad(p.num)}</span><span>${day(p.published_at)}</span></div>
-    <div class="etched"><h1>${rough(p.title, p.num)}</h1><p>${rough(first.length > 220 ? first.slice(0, 220) + '...' : first, p.num + 50)}</p></div>
-    <a class="btn" href="#/pane/${p.num}">Read this pane</a>`) +
-    `<div class="rack" aria-label="All panes">${list.slice(-60).map(x => `<a class="slat" href="#/pane/${x.num}" title="${esc(x.title)}">${pad(x.num)}</a>`).join('')}</div>`;
+  const list = published(await store.all()).reverse(), [p, ...older] = list;
+  if (!p) { app.innerHTML = `<div class="home">${INTRO}<p class="doorway muted">The first post is still blank.</p></div>`; return; }
+  const text = firstLine(p);
+  app.innerHTML = `<div class="home">${INTRO}
+    <div class="doorway" id="doorway">
+      <div class="door" id="door"><div class="slab"><a class="inside" href="#/pane/${p.num}">
+        <span class="when">newest post, sklo ${pad(p.num)}</span>
+        <span class="name">${esc(p.title)}</span>
+        <span class="first">${esc(text.length > 190 ? text.slice(0, 190) + '...' : text)}</span>
+        <span class="go">Read the whole post</span></a></div></div>
+      <div class="sill"></div>
+      <div class="under-door"><div class="muted">Newest post: ${esc(p.title)}</div><button type="button" id="turn" aria-expanded="false">Turn it to read</button></div>
+    </div>
+    <div class="older">${older.length ? '<h2>Older posts</h2>' : ''}
+      ${older.slice(0, 4).map(x => `<a href="#/pane/${x.num}"><span>${pad(x.num)}</span><span><b>${esc(x.title)}</b><small>${esc(firstLine(x))}</small></span></a>`).join('')}
+      <a class="all" href="#/archive">All posts in the library</a></div>
+  </div>`;
+  const doorway = document.getElementById('doorway'), button = document.getElementById('turn');
+  const turn = open => {
+    doorway.classList.toggle('open', open);
+    button.textContent = open ? 'Turn it back' : 'Turn it to read';
+    button.setAttribute('aria-expanded', open);
+  };
+  // the sheet turns by itself; once the reader has touched it, it stays as they left it
+  let touched = false;
+  button.onclick = () => { touched = true; turn(!doorway.classList.contains('open')); };
+  document.getElementById('door').addEventListener('click', e => {
+    if (doorway.classList.contains('open')) return;
+    e.preventDefault(); touched = true; turn(true);
+  });
+  later(() => { if (!touched) turn(true); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1000);
 }
 
 async function pane(num) {
@@ -710,7 +774,7 @@ function laterThoughts(p) {
 
 async function archive() {
   const list = published(await store.all()).reverse();
-  app.innerHTML = '<h1>Archive</h1><input id="q" type="search" placeholder="Search every pane" aria-label="Search every pane"><div id="found"></div>';
+  app.innerHTML = '<h1>Library</h1><input id="q" type="search" placeholder="Search every pane" aria-label="Search every pane"><div id="found"></div>';
   const draw = q => {
     const hits = list.filter(p => (p.title + ' ' + plain(everything(p).replace(/\{\{|\}\}/g, ' '))).toLowerCase().includes(q.toLowerCase()));
     let year = '', html = '';
@@ -725,16 +789,31 @@ async function archive() {
   draw('');
 }
 
+const mail = () => `<a href="mailto:${esc(CONTACT_EMAIL)}">${esc(CONTACT_EMAIL)}</a>`;
+// The letter below shows until you write your own About pane from the desk.
 async function about() {
   const p = (await store.all()).find(x => x.is_about && !x.deleted_at && x.status === 'published');
-  app.innerHTML = glass(`<h1 class="etched">${p ? rough(p.title, 3) : 'About'}</h1>
-    <div class="etched" id="body">${p ? paras(p.body, 5) : '<p>This pane is still blank.</p>'}</div>
-    <p class="muted">Sklo (скло) is the Ukrainian word for glass.</p>`) +
+  const letter = `<p>I started this blog because I'm afraid AI is making me think less. Writing here is how I push back: I watch something, or something happens, and I work out what I think in my own words.</p>
+    <p>I type every post by hand, because pasting is switched off. When I change my mind, I add a thought under the old post or write a new one, and the two stay linked.</p>
+    <p>Sklo (скло) is the Ukrainian word for glass. The idea comes from Dune, where Leto II keeps his journals on crystal.</p>`;
+  app.innerHTML = glass(`<h1 class="etched">${p ? rough(p.title, 3) : "Hi, I'm Aeneas."}</h1>
+    <div class="etched" id="body">${p ? paras(p.body, 5) : letter}</div>
+    ${CONTACT_EMAIL ? `<div class="etched"><p>If you read something and see it differently, write to me: ${mail()}</p></div>` : ''}
+    <p class="sign">Aeneas</p>`) +
     `<div class="row">${p && p.has_replay && p.share_replay ? '<button id="watch">Watch him write it</button>' : ''}
-    ${owner ? (p ? `<a class="btn" href="#/write/${p.id}">Edit</a>` : '<button id="make">Write the About pane</button>') : ''}</div>`;
+    ${owner ? (p ? `<a class="btn" href="#/write/${p.id}">Edit</a>` : '<button id="make">Write my own letter</button>') : ''}</div>`;
   watcher(document.getElementById('watch'), p, 5);
   const m = document.getElementById('make');
-  if (m) m.onclick = () => draft({title: 'About', is_about: true});
+  if (m) m.onclick = () => draft({title: "Hi, I'm Aeneas.", is_about: true});
+}
+
+function privacy() {
+  app.innerHTML = `<div class="plain"><h1>Privacy</h1>
+    <p>You can read this blog without an account. I use no ads, analytics or tracking cookies.</p>
+    <h2>What other services see</h2><p>The site is hosted on GitHub Pages and posts are stored with Supabase. Fonts come from Google Fonts and one code library from jsDelivr. These services receive your IP address and basic browser details when the page loads. GitHub says it logs visitor IP addresses for security.</p>
+    <h2>What I collect</h2><p>Nothing about readers. The only sign-in on the site is mine.</p>
+    ${CONTACT_EMAIL ? `<h2>Questions</h2><p>Write to ${mail()}.</p>` : ''}
+    <h2>Last updated</h2><p>9 December 2026</p></div>`;
 }
 
 function broken() {
@@ -908,11 +987,13 @@ async function route() {
   if (leave) { const l = leave; leave = null; await l(); }
   app.ontouchstart = app.ontouchend = null;
   const [, page = '', arg] = location.hash.split('/');
+  app.classList.toggle('wide', !page);
   try {
     if (!page) await home();
     else if (page === 'pane') await pane(Number(arg));
     else if (page === 'archive') await archive();
     else if (page === 'about') await about();
+    else if (page === 'privacy') privacy();
     else if (page === 'desk') await desk();
     else if (page === 'write') await write(arg);
     else broken();
