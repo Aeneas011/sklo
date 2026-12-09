@@ -15,9 +15,9 @@ body{margin:0;min-height:100vh;background:#050b18;color:#f0f8ff;font:20px/1.55 '
 .l2{right:-8vw;bottom:-10vh;width:52vmax;height:52vmax;background:radial-gradient(circle,rgba(31,150,196,.5),transparent 66%);animation-duration:27s;animation-direction:reverse}
 a{color:#cfe8ff}a:hover{color:#fff}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1100px;margin:0 auto;padding:20px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#f0f8ff;font-size:32px;line-height:1}
+.brand{display:flex;align-items:center;gap:12px;min-height:48px;text-decoration:none;color:#f0f8ff;font-size:32px;line-height:1}
 .brand small{font-size:16px;font-style:italic;color:#a9c8ea;align-self:flex-end}
-nav{display:flex;gap:22px}nav a{text-decoration:none;padding:8px 0}
+nav{display:flex;gap:6px}nav a{text-decoration:none;padding:8px 10px;min-height:28px;display:inline-flex;align-items:center}
 main{max-width:860px;margin:0 auto;padding:10px 16px 80px}
 .pane{position:relative;animation:forward .8s cubic-bezier(.2,.8,.2,1) both}
 .glass{position:relative;overflow:hidden;padding:48px clamp(22px,7vw,72px) 56px;clip-path:polygon(1.5% .6%,22% 0,48% .8%,76% .2%,97.5% 1%,100% 3%,99.2% 33%,100% 36%,99% 40%,99.6% 72%,98.8% 96%,95% 99.6%,70% 99%,41% 100%,12% 99.3%,7% 98.4%,2% 99.4%,.4% 95%,1.2% 60%,0 31%,1% 5%);background:linear-gradient(152deg,rgba(205,235,255,.3),rgba(90,160,235,.15) 20%,rgba(14,42,86,.82) 45%,rgba(14,42,86,.82) 72%,rgba(120,190,245,.2) 90%,rgba(215,240,255,.3));backdrop-filter:blur(10px) saturate(1.5);-webkit-backdrop-filter:blur(10px) saturate(1.5);box-shadow:inset 0 0 3px 2px rgba(225,245,255,.7),inset 14px 18px 34px rgba(190,230,255,.2),inset -22px -26px 44px rgba(4,20,52,.55)}
@@ -47,15 +47,16 @@ h2{font-weight:400;font-size:28px;margin:34px 0 8px}
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
 button,.btn{font:inherit;font-size:19px;min-height:46px;padding:0 22px;display:inline-flex;align-items:center;border:1px solid rgba(200,230,255,.65);border-radius:14px 9px 16px 7px;background:rgba(60,120,200,.28);color:#f0f8ff;cursor:pointer;text-decoration:none}
 button:hover,.btn:hover{background:rgba(90,155,235,.45)}
-button.small{min-height:36px;font-size:16px;padding:0 14px}
+button.small,.btn.small{min-height:44px;font-size:16px;padding:0 14px}
 input,textarea{font:inherit;width:100%;background:transparent;color:#f0f8ff;border:0;border-bottom:1px solid rgba(200,230,255,.45);padding:8px 0}
 input::placeholder,textarea::placeholder{color:#a9c8ea}
+textarea:focus-visible,input:focus-visible{outline:2px solid rgba(140,196,255,.8);outline-offset:4px;border-radius:6px}
 textarea{border:0;min-height:48vh;resize:vertical;font-size:23px;line-height:1.6}
-label.check{display:flex;gap:10px;align-items:center;font-size:17px;color:#cfe6ff;margin-top:14px}
-label.check input{width:20px;height:20px}
+label.check{display:flex;gap:12px;align-items:center;font-size:17px;color:#cfe6ff;margin-top:8px;padding:10px 0;min-height:44px;cursor:pointer}
+label.check input{width:26px;height:26px;flex:none}
 .list{list-style:none;padding:0;margin:0}
 .list li{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(190,225,255,.22)}
-.list a.t{text-decoration:none;font-size:23px;flex:1 1 240px}
+.list a.t{text-decoration:none;font-size:23px;flex:1 1 240px;padding:8px 0}
 .muted{color:#a9c8ea;font-size:17px;font-style:italic}
 .banner{max-width:828px;margin:0 auto 14px;padding:10px 16px;border:1px dashed #8cc4ff;border-radius:10px;font-size:16px}
 .center{text-align:center}
@@ -64,7 +65,7 @@ label.check input{width:20px;height:20px}
 @keyframes clear{from{filter:blur(10px)}to{filter:blur(0)}}
 @keyframes drift{50%{transform:translate(7vw,-5vh)}}
 @keyframes shatter{30%{transform:rotate(2deg) scale(1.02)}to{transform:translateY(60vh) rotate(14deg) scale(.7);opacity:0;filter:blur(6px)}}
-@media (max-width:600px){header{padding:14px}.brand{font-size:28px}.brand small{display:none}nav{gap:16px;font-size:18px}main{padding:6px 8px 60px}}
+@media (max-width:600px){header{padding:14px}.brand{font-size:28px}.brand small{display:none}nav{gap:0;font-size:18px}main{padding:6px 8px 60px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---- links between panes, side notes, past self, later thoughts ---- */
@@ -94,6 +95,7 @@ dialog::backdrop{background:rgba(2,7,18,.6)}
 @keyframes rise{from{transform:translateY(60px);opacity:0}}
 
 /* ---- homepage, letter, privacy, footer ---- */
+footer a{display:inline-flex;align-items:center;min-height:44px}
 footer{display:flex;justify-content:space-between;gap:16px;max-width:1100px;margin:0 auto;padding:0 22px 26px;font-size:16px;color:#a9c9ee}
 main.wide{max-width:1120px}
 .home{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'intro' 'door' 'older';gap:30px;padding:20px 8px 0}
@@ -136,7 +138,7 @@ main.wide{max-width:1120px}
 .etched h3{font-size:clamp(23px,3.8vw,28px);line-height:1.25;margin:26px 0 10px;padding-left:24px}
 .etched h3::before{content:'';position:absolute;left:0;top:.42em;width:11px;height:15px;background:linear-gradient(150deg,#fff,#5a9de6);clip-path:polygon(45% 0,100% 62%,28% 100%,0 40%)}
 .etched h4{font-size:19px;font-variant:small-caps;letter-spacing:.07em;color:#bfe0ff;margin:22px 0 8px}
-button.anchor{position:absolute;left:-30px;top:.3em;width:24px;height:24px;min-height:0;padding:0;border:0;background:none;justify-content:center;opacity:0;transition:opacity .2s}
+button.anchor{position:absolute;left:-48px;top:-4px;width:44px;height:44px;min-height:0;padding:0;border:0;background:none;justify-content:center;opacity:0;transition:opacity .2s}
 button.anchor:hover{background:none}
 button.anchor i{width:10px;height:14px;background:linear-gradient(150deg,#fff,#5a9de6);clip-path:polygon(45% 0,100% 62%,28% 100%,0 40%)}
 .etched :is(h2,h3,h4):hover .anchor,button.anchor:focus-visible,button.anchor.copied{opacity:1}
@@ -160,25 +162,71 @@ button.anchor.copied::after{content:'copied';position:absolute;left:28px;top:0;f
 .etched pre.code code{padding:0;background:none;font-size:inherit;white-space:pre;overflow-wrap:normal}
 .sub{margin:-6px 0 6px;font-size:clamp(20px,3.6vw,26px);font-style:italic;color:#cfe6ff}
 .facts{margin:6px 0 4px;font-size:17px;font-style:italic;color:#a9c9ee}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
-.tags a{padding:2px 14px 3px;font-size:16px;text-decoration:none;color:#e6f2ff;background:linear-gradient(150deg,rgba(215,240,255,.3),rgba(90,160,235,.16));clip-path:polygon(0 12%,95% 0,100% 80%,92% 100%,4% 92%)}
-.tags a:hover{background:rgba(150,205,255,.45)}.tags a span{opacity:.6;font-size:.85em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 8px}
+.tags a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-size:16px;text-decoration:none;color:#e6f2ff;background:linear-gradient(150deg,rgba(215,240,255,.3),rgba(90,160,235,.16));clip-path:polygon(0 12%,95% 0,100% 80%,92% 100%,4% 92%)}
+.tags a:hover{background:rgba(150,205,255,.45)}.tags a span{opacity:.7;font-size:15px;margin-left:6px}
 .toc{margin:16px 0 22px;font-size:18px}
 .toc summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;min-height:44px;font-style:italic;color:#cfe6ff}
 .toc summary::-webkit-details-marker{display:none}
 .toc summary::before{content:'';width:10px;height:14px;background:linear-gradient(150deg,#fff,#5a9de6);clip-path:polygon(45% 0,100% 62%,28% 100%,0 40%);transition:transform .25s}
 .toc[open] summary::before{transform:rotate(90deg)}
 .toc ol{list-style:none;margin:6px 0 0;padding:2px 0 2px 16px;border-left:1px solid rgba(190,225,255,.55)}
-.toc a{display:block;position:relative;padding:5px 0 5px 14px;text-decoration:none;color:#cfe4ff}
+.toc a{display:block;position:relative;padding:10px 0 10px 14px;text-decoration:none;color:#cfe4ff}
 .toc a::before{content:'';position:absolute;left:-20px;top:50%;width:7px;height:7px;margin-top:-3px;background:#8cc4ff;transform:rotate(45deg) scale(.6);opacity:.55;transition:transform .2s,opacity .2s}
 .toc a.on{color:#fff;text-shadow:0 0 10px #8cc4ff}.toc a.on::before{opacity:1;transform:rotate(45deg) scale(1.15);box-shadow:0 0 8px #bfe0ff}
 .toc li.v3 a{padding-left:30px;font-size:.93em}.toc li.v4 a{padding-left:46px;font-size:.86em}
 .toc.side{display:none}
+.eside{display:none}
+.eside,.eoutin{text-shadow:0 0 6px #02060f,0 0 14px #02060f}
+.eoutin{margin:4px 0 6px}.eoutin summary{min-height:44px}
+.eol p{margin:6px 0 0;font-size:16px}
+.toc a[data-pos]{cursor:pointer}
+@media (min-width:1100px){main.editing{max-width:1130px;display:grid;grid-template-columns:230px minmax(0,1fr);column-gap:26px;align-items:start}
+main.editing>.eside{display:block;grid-column:1;grid-row:1/span 2;position:sticky;top:16px;max-height:84vh;overflow:auto;margin:6px 0;font-size:17px}
+main.editing>:not(.eside){grid-column:2}.eoutin{display:none}}
 @media (min-width:1360px){.toc.inpost{display:none}.toc.side{display:block;position:fixed;z-index:2;left:16px;top:130px;width:226px;max-height:66vh;overflow:auto;padding:4px 8px;font-size:16px;text-shadow:0 0 6px #02060f,0 0 14px #02060f}.toc.side>.muted{margin:0 0 6px 8px}}
-.fields input{font-size:20px;margin-top:4px}
+.fields input{font-size:20px;margin-top:2px}
+.fl{display:block;margin-top:14px}.fl>span{display:block;font-size:16px;font-style:italic;color:#a9c9ee}
+.list .meta2{display:block;font-size:16px;font-style:italic;color:#a9c8ea;margin-top:-4px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.acts .del{margin-left:22px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .sheet h3{font-size:19px;font-style:italic;font-weight:400;color:#a9c9ee;margin:18px 0 8px}
 .list .tb{flex:1 1 240px;min-width:0}.list .tb a.t{display:block}
+
+.np h1{font-size:clamp(28px,6vw,40px);line-height:1.1;margin:8px 0 14px;font-weight:400;text-align:center}
+.np .muted{text-align:center;margin:0 0 4px}
+.shards{position:relative;width:min(100%,430px,calc((100vh - 230px) * .769));min-width:260px;aspect-ratio:346/450;margin:14px auto 0}
+.sh{position:absolute;inset:0;pointer-events:none;will-change:transform}
+.split .sh{filter:drop-shadow(0 0 6px rgba(120,190,255,.45))}
+.sh button{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;padding:0;border:0;border-radius:0;pointer-events:auto;text-align:left;color:#f0f8ff;background:linear-gradient(150deg,rgba(205,235,255,.34),rgba(60,120,210,.34) 40%,rgba(14,42,96,.84));transition:background .25s}
+.sh button:hover,.sh button:focus-visible{background:linear-gradient(150deg,rgba(235,248,255,.62),rgba(110,175,245,.52) 45%,rgba(60,120,215,.58));outline:0}
+.sh:has(button:focus-visible){filter:drop-shadow(0 0 10px #fff)}
+.sh .lab{position:absolute;width:40%;pointer-events:none}
+.sh .lab b{display:block;font-weight:400;font-size:clamp(17px,4.7vw,21px);line-height:1.12}
+.sh .lab i{display:block;margin-top:7px;font-size:clamp(14px,3.8vw,16px);color:#c9e0fa;line-height:1.25}
+.sh .rim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .4s}
+.split .sh .rim{opacity:1}
+.rim polygon{fill:none;stroke:rgba(228,245,255,.9);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.cracks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.cracks path{fill:none;stroke:#f2faff;stroke-width:1.8;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 4px #8cc4ff)}
+.deb{position:absolute;z-index:4;width:9px;height:11px;background:linear-gradient(150deg,#fff,#6fb0f0);clip-path:polygon(50% 0,100% 80%,0 100%);pointer-events:none}
+#npSand{display:flex;flex-direction:column;align-items:center}
+#npSand[hidden]{display:none}
+#npHg{display:block;margin:20px auto 0;max-width:100%}
+.np .time{font-size:48px;line-height:1;margin:14px 0 4px;text-align:center}
+.np .mins{display:grid;grid-template-columns:repeat(3,minmax(0,104px));gap:10px;margin:16px 0 6px}
+.np .mins button{padding:0 10px;justify-content:center}.np .mins button.on{background:rgba(110,175,245,.55);border-color:rgba(230,246,255,.95)}
+.np .step{display:flex;align-items:center;gap:14px;margin:10px 0}
+.np .step b{min-width:30px;text-align:center;font-weight:400;font-size:26px}
+button.round{width:48px;padding:0;border-radius:50%;justify-content:center;font-size:26px}
+.row.col{flex-direction:column;align-items:center;width:100%;max-width:420px;margin-left:auto;margin-right:auto}
+.row.col>button:not(.link){width:100%;justify-content:center;min-height:52px;font-size:20px;background:rgba(90,155,235,.5)}
+button.link{background:none;border:0;min-height:44px;font-size:17px;font-style:italic;color:#bcd8f6;text-decoration:underline}
+.sandfix{position:fixed;right:10px;top:64px;z-index:30;display:flex;align-items:center;gap:8px;min-height:0;height:auto;padding:5px 14px 5px 9px;border-radius:34px;font-size:24px;line-height:1;background:rgba(10,36,86,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.sandfix canvas{display:block}.sandfix.low{color:#ffd9a0}.sandfix.paused{opacity:.65}
+.sandline{position:fixed;left:0;top:0;height:4px;z-index:40;pointer-events:none;background:linear-gradient(90deg,#8cc4ff,#e8f5ff);box-shadow:0 0 10px #8cc4ff}
+.sprint #state{margin-right:112px}
+.done{display:flex;flex-direction:column;align-items:center;text-align:center}.done canvas{display:block;margin:6px auto 0}.done h1{margin:14px 0 4px;font-size:34px}
 
 /* ---- glass effects ---- */
 .row{position:relative;z-index:2}
@@ -712,11 +760,12 @@ const slugger = () => {
 };
 function outline(body) {
   const sl = slugger(), out = [];
-  let fence = false;
+  let fence = false, pos = 0;
   for (const line of body.split('\n')) {
+    const at = pos; pos += line.length + 1;
     if (line.trim().startsWith('```')) { fence = !fence; continue; }
     const m = !fence && line.match(/^(#{2,4}) (.*)$/);
-    if (m) { const t = plain(m[2]).trim(); out.push({level: m[1].length, text: t || 'Section', slug: sl(t)}); }
+    if (m) { const t = plain(m[2]).trim(); out.push({level: m[1].length, text: t || 'Section', slug: sl(t), pos: at}); }
   }
   return out;
 }
@@ -772,7 +821,7 @@ function watcher(button, p, seed) {
   if (!button) return;
   let playing = false;
   const el = document.getElementById('body');
-  const finish = () => { stop(); playing = false; el.style.whiteSpace = ''; el.innerHTML = paras(p.body, seed); button.textContent = 'Watch him write it'; };
+  const finish = () => { stop(); playing = false; el.style.whiteSpace = ''; el.innerHTML = paras(p.body, seed); button.textContent = 'Watch me write it'; };
   button.onclick = async () => {
     if (playing) return finish();
     const rec = await store.rec(p.id);
@@ -838,9 +887,9 @@ async function pane(num) {
       <div id="thoughts">${thoughtsHtml(p.later, owner)}</div><div id="composer"></div>
       ${back.length ? `<div class="mentions"><span class="muted">Mentioned in</span>${back.map(x => `<a class="ref" href="#/pane/${x.num}" data-pane="${x.num}">sklo ${pad(x.num)}. ${esc(x.title)}</a>`).join('')}</div>` : ''}`, under ? 'under' : '') +
     `<div class="row">
-      ${p.has_replay && p.share_replay ? '<button id="watch">Watch him write it</button>' : ''}
+      ${p.has_replay && p.share_replay ? '<button id="watch">Watch me write it</button>' : ''}
       ${under ? `<a class="btn" href="#/pane/${under.num}">What is underneath</a>` : ''}
-      ${over ? `<a class="btn" href="#/pane/${over.num}">He changed his mind</a>` : ''}
+      ${over ? `<a class="btn" href="#/pane/${over.num}">I changed my mind</a>` : ''}
       ${owner ? `<button id="addThought">Add a thought</button><a class="btn" href="#/write/${p.id}">Edit</a><button id="again">I changed my mind</button>` : ''}
     </div>
     <div class="row">${older ? `<a class="btn" href="#/pane/${older.num}">Older</a>` : ''}${newer ? `<a class="btn" href="#/pane/${newer.num}">Newer</a>` : ''}</div>`;
@@ -925,7 +974,7 @@ async function archive() {
 
 async function tagPage(tag) {
   const list = published(await store.all()).filter(p => (p.tags || []).includes(tag)).reverse();
-  app.innerHTML = `<h1>${esc(tag)}</h1><p class="muted">${list.length} ${list.length === 1 ? 'pane' : 'panes'} with this tag. <a href="#/archive">The whole library</a></p>
+  app.innerHTML = `<h1>${esc(tag)}</h1><p class="muted">${list.length} ${list.length === 1 ? 'pane' : 'panes'} with this tag. </p><p><a class="btn" href="#/archive">The whole library</a></p>
     <ul class="list">${list.map(listItem).join('')}</ul>`;
 }
 
@@ -940,7 +989,7 @@ async function about() {
     <div class="etched" id="body">${p ? paras(p.body, 5) : letter}</div>
     ${CONTACT_EMAIL ? `<div class="etched"><p>If you read something and see it differently, write to me: ${mail()}</p></div>` : ''}
     <p class="sign">Aeneas</p>`) +
-    `<div class="row">${p && p.has_replay && p.share_replay ? '<button id="watch">Watch him write it</button>' : ''}
+    `<div class="row">${p && p.has_replay && p.share_replay ? '<button id="watch">Watch me write it</button>' : ''}
     ${owner ? (p ? `<a class="btn" href="#/write/${p.id}">Edit</a>` : '<button id="make">Write my own letter</button>') : ''}</div>`;
   watcher(document.getElementById('watch'), p, 5);
   const m = document.getElementById('make');
@@ -961,9 +1010,248 @@ function broken() {
 }
 
 /* ---------- desk ---------- */
-async function draft(extra) {
+/* ---------- the hourglass (canvas) ---------- */
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hourglass(canvas, o) {
+  const W = o.w, H = o.h, dpr = Math.min(2, devicePixelRatio || 1), g = canvas.getContext('2d');
+  const CS = Math.round(H + 14); canvas.width = Math.round(CS * dpr); canvas.height = Math.round(CS * dpr); canvas.style.width = CS + 'px'; canvas.style.height = CS + 'px';
+  const cx = CS / 2, cy = CS / 2, Lb = H * 0.4, Rr = W * 0.4, nr = Math.max(1.1, W * 0.02), th = H * 0.034, N = 40, small = W < 80;
+  const prof = u => { let r = nr + (Rr - nr) * Math.pow(Math.sin(Math.min(1, u) * Math.PI / 2), 0.62); if (u > 0.8) { const k = (u - 0.8) / 0.2; r *= 1 - 0.28 * k * k; } return r; };
+  const poly = sg => { const a = [], b = []; for (let i = 0; i <= N; i++) { const u = i / N, r = prof(u); a.push([-r, sg * u * Lb]); b.push([r, sg * u * Lb]); } return a.concat(b.reverse()); };
+  const P = [poly(-1), poly(1)];
+  const areaOf = pts => { let s = 0; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; s += p[0] * q[1] - q[0] * p[1]; }); return Math.abs(s / 2); };
+  const A = areaOf(P[0]);
+  const grain = document.createElement('canvas'); grain.width = grain.height = 64;
+  { const x = grain.getContext('2d'); for (let i = 0; i < 520; i++) { x.fillStyle = Math.random() < 0.5 ? 'rgba(255,255,255,.55)' : 'rgba(40,90,170,.45)'; x.fillRect(Math.random() * 64, Math.random() * 64, 1, 1); } }
+  const pat = g.createPattern(grain, 'repeat');
+  let theta = o.flipped ? Math.PI : 0, S = 0, St = 0, q = o.flipped ? 0 : 1, src = o.flipped ? 1 : 0, flowing = false, anim = null, parts = [], puffs = [], acc = 0, dead = false, last = performance.now();
+  const rot = (p, c, s) => [cx + p[0] * c - p[1] * s, cy + p[0] * s + p[1] * c];
+  const R = 64;
+  const bulb = (b, c, s, mass) => {
+    const pts = P[b].map(p => rot(p, c, s));
+    let lo = 1e9, hi = -1e9; pts.forEach(p => { lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); });
+    const dy = (hi - lo) / R; let cum = 0, level = hi;
+    for (let k = R - 1; k >= 0; k--) {
+      const y = lo + (k + 0.5) * dy; let mn = 1e9, mx = -1e9;
+      for (let i = 0; i < pts.length; i++) { const p0 = pts[i], p1 = pts[(i + 1) % pts.length]; if ((p0[1] <= y && p1[1] > y) || (p1[1] <= y && p0[1] > y)) { const x = p0[0] + (y - p0[1]) / (p1[1] - p0[1]) * (p1[0] - p0[0]); mn = Math.min(mn, x); mx = Math.max(mx, x); } }
+      const w = mx > mn ? mx - mn : 0, add = w * dy;
+      if (cum + add >= mass) { level = lo + (k + 1) * dy - (add > 0 ? (mass - cum) / add : 0) * dy; cum = mass; break; }
+      cum += add; level = lo + k * dy;
+    }
+    return {pts, level, lo, hi, full: cum < mass};
+  };
+  const clipBulb = pts => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); };
+  const sandFill = (pts, level, shape) => {
+    g.save(); clipBulb(pts); g.clip();
+    const gr = g.createLinearGradient(0, level, 0, level + Lb); gr.addColorStop(0, '#f3faff'); gr.addColorStop(0.35, '#a9d3fb'); gr.addColorStop(1, '#5d9be0');
+    const path = () => { g.beginPath(); g.moveTo(-5, level); if (shape.heap) { g.lineTo(cx - shape.bw, level); g.lineTo(cx - shape.bw * 0.35, level - shape.hh * 0.86); g.lineTo(cx, level - shape.hh); g.lineTo(cx + shape.bw * 0.35, level - shape.hh * 0.86); g.lineTo(cx + shape.bw, level); } else if (shape.dip) { g.lineTo(cx - shape.nw, level); g.lineTo(cx, level + shape.dip); g.lineTo(cx + shape.nw, level); } g.lineTo(CS + 5, level); g.lineTo(CS + 5, CS + 5); g.lineTo(-5, CS + 5); g.closePath(); };
+    g.fillStyle = gr; path(); g.fill();
+    g.globalAlpha = 0.7; g.fillStyle = pat; path(); g.fill(); g.globalAlpha = 1;
+    g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = Math.max(0.8, W * 0.006); g.beginPath(); g.moveTo(-5, level);
+    if (shape.heap) { g.lineTo(cx - shape.bw, level); g.lineTo(cx, level - shape.hh); g.lineTo(cx + shape.bw, level); } else if (shape.dip) { g.lineTo(cx - shape.nw, level); g.lineTo(cx, level + shape.dip); g.lineTo(cx + shape.nw, level); }
+    g.lineTo(CS + 5, level); g.stroke();
+    g.restore();
+  };
+  const draw = dt => {
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, CS, CS);
+    S += (St - S) * Math.min(1, dt * 7);
+    const c = Math.cos(theta), s = Math.sin(theta), up = Math.abs(s) < 0.04, upper = c > 0 ? 0 : 1, lower = 1 - upper;
+    const m = [0, 0]; m[src] = S * (1 - q); m[1 - src] = S * q;
+    // ground shadow
+    g.save(); g.scale(1, 0.16); { const Y = (cy + Lb + th * 2.2) / 0.16, sh = g.createRadialGradient(cx, Y, 1, cx, Y, Rr * 1.1); sh.addColorStop(0, 'rgba(60,140,240,.4)'); sh.addColorStop(1, 'rgba(60,140,240,0)'); g.fillStyle = sh; g.beginPath(); g.arc(cx, Y, Rr * 1.1, 0, 7); g.fill(); } g.restore();
+    const streaming = flowing && up && m[upper] > A * 0.002;
+    // heights of heap and funnel
+    const frac = S > 0 ? m[lower] / S : 0, hh = streaming ? Lb * 0.2 * Math.min(1, frac * 5 + 0.15) : 0, bw = hh * 1.5, dip = streaming ? Lb * 0.05 * Math.min(1, m[upper] / (S || 1) * 6) : 0, nw = dip * 1.5;
+    const heapMass = bw * hh, dipMass = dip * nw;
+    const B = [0, 1].map(b => { const sd = b === lower; return bulb(b, c, s, Math.max(0, m[b] - (sd ? heapMass : 0) + (!sd ? dipMass : 0))); });
+    let heapY = cy + Lb * 0.5;
+    [0, 1].forEach(b => {
+      if (m[b] < A * 0.001) return;
+      const shape = {}; if (streaming && b === lower) { shape.heap = true; shape.hh = hh; shape.bw = bw; heapY = B[b].level - hh; } else if (streaming && b === upper) { shape.dip = dip; shape.nw = nw; }
+      sandFill(B[b].pts, B[b].level, shape);
+    });
+    if (streaming) {
+      const lw = Math.max(1, W * 0.011);
+      g.save(); g.strokeStyle = 'rgba(238,248,255,.92)'; g.lineWidth = lw; g.shadowColor = '#8cc4ff'; g.shadowBlur = W * 0.03;
+      g.beginPath(); g.moveTo(cx, cy - nr); g.lineTo(cx, heapY); g.stroke(); g.restore();
+      if (!reduced() && !small) {
+        acc += dt * 70; while (acc > 1) { acc--; parts.push({x: cx + (Math.random() - 0.5) * nr * 1.6, y: cy, vy: 30 + Math.random() * 40}); }
+        const gv = 650 * (H / 330);
+        parts = parts.filter(p => { p.vy += gv * dt; p.y += p.vy * dt; if (p.y >= heapY) { if (Math.random() < 0.35) puffs.push({x: p.x + (Math.random() - 0.5) * 3, y: heapY, vx: (Math.random() - 0.5) * 40, vy: -20 - Math.random() * 30, t: 0}); return false; } return true; });
+        g.fillStyle = 'rgba(235,247,255,.85)'; parts.forEach(p => g.fillRect(p.x + (Math.sin(p.y * 0.7 + p.vy) * 0.6), p.y, Math.max(1, W * 0.008), Math.max(1.4, W * 0.011)));
+      }
+    } else { parts = []; }
+    if (puffs.length) { puffs = puffs.filter(p => { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 220 * dt; return p.t < 0.55; }); puffs.forEach(p => { g.fillStyle = 'rgba(235,247,255,' + (0.55 * (1 - p.t / 0.55)) + ')'; g.fillRect(p.x, p.y, 1.3, 1.3); }); }
+    // the glass
+    g.save(); g.translate(cx, cy); g.rotate(theta);
+    for (let b = 0; b < 2; b++) { g.beginPath(); P[b].forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fillStyle = 'rgba(140,200,255,.07)'; g.fill(); }
+    const edge = g.createLinearGradient(-Rr, -Lb, Rr, Lb); edge.addColorStop(0, '#f6fcff'); edge.addColorStop(0.45, '#7fb8f2'); edge.addColorStop(1, '#e4f3ff');
+    g.lineJoin = 'round'; g.strokeStyle = edge; g.lineWidth = Math.max(1.2, W * 0.012); g.shadowColor = 'rgba(110,180,255,.95)'; g.shadowBlur = W * 0.06;
+    for (let b = 0; b < 2; b++) { g.beginPath(); P[b].forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.stroke(); }
+    g.shadowBlur = 0;
+    [-1, 1].forEach(sg => {
+      const y = sg < 0 ? -Lb - th : Lb, pg = g.createLinearGradient(-Rr, 0, Rr, 0); pg.addColorStop(0, 'rgba(210,236,255,.95)'); pg.addColorStop(0.5, 'rgba(120,180,245,.9)'); pg.addColorStop(1, 'rgba(225,244,255,.95)');
+      g.beginPath(); (g.roundRect || g.rect).call(g, -Rr * 0.92, y, Rr * 1.84, th, th * 0.45); g.fillStyle = pg; g.fill(); g.strokeStyle = 'rgba(240,250,255,.9)'; g.lineWidth = Math.max(0.8, W * 0.006); g.stroke();
+    });
+    g.lineCap = 'round';
+    [-1, 1].forEach(sg => {
+      g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = Math.max(1, W * 0.024); g.beginPath();
+      for (let i = 0; i <= 22; i++) { const u = 0.15 + 0.62 * i / 22, x = -prof(u) * 0.8, y = sg * u * Lb; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+      g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = Math.max(0.8, W * 0.012); g.beginPath();
+      for (let i = 0; i <= 14; i++) { const u = 0.3 + 0.35 * i / 14, x = prof(u) * 0.84, y = sg * u * Lb; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+    });
+    g.restore();
+  };
+  const frame = now => {
+    if (dead || !canvas.isConnected && !o.detached) return;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (anim) {
+      const p = Math.min(1, (now - anim.t0) / anim.dur), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      theta = anim.from + Math.PI * (e + 0.018 * Math.sin(p * Math.PI * 3) * (1 - p));
+      if (p >= 1) { theta = anim.from + Math.PI; theta %= Math.PI * 2; if (q >= 0.999) { src = 1 - src; q = 0; } const d = anim.done; anim = null; d && d(); }
+    }
+    draw(dt); requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+  return {
+    setSand(fill, now) { St = fill * A; if (now) S = St; },
+    setPour(v) { q = Math.max(0, Math.min(1, v)); },
+    setFlowing(v) { flowing = v; },
+    flip(done) { flowing = false; if (reduced()) { theta = (theta + Math.PI) % (Math.PI * 2); if (q >= 0.999) { src = 1 - src; q = 0; } done && done(); return; } anim = {t0: performance.now(), from: theta, dur: 1150, done}; },
+    destroy() { dead = true; }
+  };
+}
+
+/* ---------- new pane: shards, then sand ---------- */
+const SHARDS = [
+  {title: 'A thought that won’t leave me', hint: '“I keep thinking about…”', start: 'I keep thinking about ', tag: 'thought'},
+  {title: 'Something I watched', hint: '“I watched…”', start: 'I watched ', tag: 'watched'},
+  {title: 'I changed my mind', hint: '“I used to think…”', start: 'I used to think ', tag: 'changed-mind'},
+  {title: 'A question', hint: '“What if…”', start: 'What if ', tag: 'question'},
+  {title: 'Free write', hint: 'an empty pane', start: '', tag: ''},
+  {title: 'Surprise me', hint: 'rolls a question', start: '', tag: '', roll: true}
+];
+const PROMPTS = ['What did you believe a year ago that you don’t now?', 'What did you avoid this week, and why?', 'What would you tell yourself from five years ago?', 'What did you change your mind about this year?', 'What did you notice today that nobody else would?', 'What are you pretending not to know?', 'What do you want more of, and what stands in the way?'];
+const SV = {A0: [0, 0], A1: [52, 0], A2: [100, 0], B0: [0, 30], B1: [46, 34], B2: [100, 28], C0: [0, 64], C1: [54, 66], C2: [100, 62], D0: [0, 100], D1: [48, 100], D2: [100, 100]};
+const SP = [['A0', 'A1', 'B1', 'B0'], ['A1', 'A2', 'B2', 'B1'], ['B0', 'B1', 'C1', 'C0'], ['B1', 'B2', 'C2', 'C1'], ['C0', 'C1', 'D1', 'D0'], ['C1', 'C2', 'D2', 'D1']];
+const onBorder = (a, b) => { const p = SV[a], q = SV[b]; return (p[0] === q[0] && (p[0] === 0 || p[0] === 100)) || (p[1] === q[1] && (p[1] === 0 || p[1] === 100)); };
+const hashN = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const jag = (a, b) => { const [k1, k2] = a < b ? [a, b] : [b, a], p = SV[k1], q = SV[k2], h = hashN(k1 + k2), t = 0.35 + (h % 30) / 100, off = ((h >> 5) % 11 - 5) * 1.5, dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1; return [p[0] + dx * t - dy / L * off, p[1] + dy * t + dx / L * off]; };
+const shardPoly = ids => ids.flatMap((id, i) => { const n = ids[(i + 1) % ids.length]; return onBorder(id, n) ? [SV[id]] : [SV[id], jag(id, n)]; });
+let starter = null, sprint = null, pending = null;
+const sandFill = m => 0.3 + 0.42 * Math.sqrt(Math.min(m, 60) / 60);
+
+function newPane() {
+  if (!owner) return signIn();
+  let mins = 10; try { mins = Math.min(90, Math.max(1, Math.round(+localStorage.getItem('sklo-sand')) || 10)); } catch {}
+  const polys = SP.map(shardPoly), cents = SP.map(ids => [ids.reduce((a, id) => a + SV[id][0], 0) / 4, ids.reduce((a, id) => a + SV[id][1], 0) / 4]);
+  const seen = new Set(), cracks = [];
+  SP.forEach(ids => ids.forEach((id, i) => { const n = ids[(i + 1) % 4], key = [id, n].sort().join(); if (onBorder(id, n) || seen.has(key)) return; seen.add(key); const m = jag(id, n); cracks.push(`<path pathLength="1" d="M${SV[id]} L${m} L${SV[n]}"/>`); }));
+  app.innerHTML = `<div class="np"><section id="npDoor"><h1>How do you want to begin?</h1>
+    <div class="shards" id="shards"><svg class="cracks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${cracks.join('')}</svg>
+    ${SHARDS.map((s, i) => `<div class="sh" data-i="${i}" style="transform-origin:${cents[i][0]}% ${cents[i][1]}%"><button type="button" style="clip-path:polygon(${polys[i].map(p => p[0].toFixed(1) + '% ' + p[1].toFixed(1) + '%').join(',')})"><span class="lab" style="left:calc(${cents[i][0].toFixed(1)}% - 20%);top:calc(${cents[i][1].toFixed(1)}% - 11%)"><b>${esc(s.title)}</b><i>${esc(s.hint)}</i></span></button><svg class="rim" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="${polys[i].map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}"/></svg></div>`).join('')}</div>
+    <div class="row"><button type="button" class="small" id="npSkip">Just open a blank pane</button></div></section>
+    <section id="npSand" hidden><p class="muted" id="npWhat"></p><h1>How long do you give yourself?</h1>
+    <canvas id="npHg" aria-label="An hourglass"></canvas><div class="time" id="npTime"></div>
+    <div class="mins">${[2, 5, 10, 15, 25, 45].map(n => `<button type="button" data-m="${n}">${n} min</button>`).join('')}</div>
+    <div class="step"><span class="muted">or any number</span><button type="button" class="round" id="npLess" aria-label="One minute less">−</button><b id="npNum"></b><button type="button" class="round" id="npMore" aria-label="One minute more">+</button></div>
+    <div class="row col"><button type="button" id="npTurn">Turn it over</button><button type="button" class="link" id="npNone">No timer, just write</button><button type="button" class="link" id="npBack">Choose another shard</button></div></section></div>`;
+  const box = document.getElementById('shards'), els = [...box.querySelectorAll('.sh')], rm = reduced();
+  let busy = false, hg = null, chosen = null, gone = false;
+  leave = async () => { gone = true; hg && hg.destroy(); };
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const burst = () => {
+    box.classList.add('split');
+    els.forEach((el, i) => {
+      const ang = Math.atan2(cents[i][1] - 50, cents[i][0] - 50), d = 7 + rnd(0, 5), r = rnd(-3.2, 3.2), dx = Math.cos(ang) * d, dy = Math.sin(ang) * d;
+      el.animate([{transform: 'translate(0,0) rotate(0deg)'}, {transform: `translate(${dx * 5}px,${dy * 5}px) rotate(${r * 3}deg)`, offset: 0.14, easing: 'ease-out'}, {transform: `translate(${dx}px,${dy}px) rotate(${r}deg)`}], {duration: 1250, delay: i * 30, fill: 'forwards', easing: 'cubic-bezier(.2,.9,.3,1)'});
+    });
+    for (let i = 0; i < 14; i++) {
+      const b = document.createElement('i'); b.className = 'deb'; b.style.left = rnd(20, 80) + '%'; b.style.top = rnd(15, 85) + '%'; box.appendChild(b);
+      const a = rnd(0, 6.28), dist = rnd(60, 150);
+      b.animate([{transform: 'translate(0,0) rotate(0)', opacity: 0.95}, {transform: `translate(${Math.cos(a) * dist}px,${Math.sin(a) * dist + 40}px) rotate(${rnd(-300, 300)}deg)`, opacity: 0}], {duration: rnd(600, 1000), easing: 'cubic-bezier(.1,.7,.4,1)', fill: 'forwards'}).onfinish = () => b.remove();
+    }
+  };
+  if (rm) { box.classList.add('split'); els.forEach((el, i) => { const ang = Math.atan2(cents[i][1] - 50, cents[i][0] - 50); el.style.transform = `translate(${Math.cos(ang) * 8}px,${Math.sin(ang) * 8}px)`; }); }
+  else {
+    box.animate([{opacity: 0, transform: 'translateY(-36px) scale(.97)'}, {opacity: 1, transform: 'none'}], {duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)'});
+    box.querySelectorAll('.cracks path').forEach((p, i) => p.animate([{strokeDashoffset: 1, opacity: 1}, {strokeDashoffset: 0, opacity: 1}], {duration: 380, delay: 460 + i * 60, fill: 'forwards', easing: 'ease-out'}));
+    later(burst, 460 + cracks.length * 60 + 420);
+    later(() => box.querySelectorAll('.cracks path').forEach(p => p.animate([{opacity: 1}, {opacity: 0}], {duration: 500, fill: 'forwards'})), 460 + cracks.length * 60 + 520);
+  }
+  const paint = () => {
+    document.getElementById('npTime').textContent = mins + ' min'; document.getElementById('npNum').textContent = mins;
+    app.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', +b.dataset.m === mins));
+    hg && hg.setSand(sandFill(mins)); try { localStorage.setItem('sklo-sand', mins); } catch {}
+  };
+  const showSand = () => {
+    document.getElementById('npDoor').hidden = true; document.getElementById('npSand').hidden = false;
+    document.getElementById('npWhat').textContent = chosen.title + (chosen.roll ? ': ' + chosen.start : '');
+    hg = hourglass(document.getElementById('npHg'), {w: 190, h: 316}); hg.setSand(sandFill(mins), true);
+    paint(); scrollTo(0, 0);
+  };
+  const choose = i => {
+    if (busy) return; busy = true;
+    const s = SHARDS[i]; chosen = {title: s.title, start: s.start, tag: s.tag, roll: !!s.roll};
+    const next = () => { if (!gone) showSand(); };
+    const fall = () => els.forEach((el, j) => {
+      const now = getComputedStyle(el).transform, from = now === 'none' ? 'translate(0,0)' : now;
+      if (j === i) { el.animate([{transform: from, opacity: 1}, {transform: from + ' scale(1.08)', opacity: 1, offset: 0.5}, {transform: from + ' scale(1.14)', opacity: 0}], {duration: 700, fill: 'forwards', easing: 'ease-in'}); return; }
+      el.animate([{transform: from, opacity: 1}, {transform: `translate(${rnd(-60, 60)}px,${innerHeight * 0.9}px) rotate(${rnd(-50, 50)}deg)`, opacity: 0}], {duration: 750 + j * 60, fill: 'forwards', easing: 'cubic-bezier(.6,0,1,.7)'});
+    });
+    const go = () => { if (rm) next(); else { fall(); later(next, 780); } };
+    if (s.roll) {
+      const hint = els[i].querySelector('i'); let n = 0;
+      const tick = () => { hint.textContent = PROMPTS[Math.floor(Math.random() * PROMPTS.length)]; if (++n < 9 && !rm) later(tick, 70); else { chosen.start = PROMPTS[Math.floor(Math.random() * PROMPTS.length)]; hint.textContent = chosen.start; later(go, rm ? 0 : 500); } };
+      tick();
+    } else go();
+  };
+  els.forEach((el, i) => el.querySelector('button').onclick = () => choose(i));
+  app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mins = +b.dataset.m; paint(); });
+  document.getElementById('npLess').onclick = () => { mins = Math.max(1, mins - 1); paint(); };
+  document.getElementById('npMore').onclick = () => { mins = Math.min(90, mins + 1); paint(); };
+  document.getElementById('npBack').onclick = () => newPane();
+  const begin = ms => draft({tags: chosen.tag ? [chosen.tag] : []}, id => { pending = {id, ms, text: chosen.start}; });
+  document.getElementById('npNone').onclick = () => begin(0);
+  document.getElementById('npTurn').onclick = e => { e.target.disabled = true; hg.flip(() => begin(mins * 60000)); };
+  document.getElementById('npSkip').onclick = () => draft({});
+}
+
+// The timer for a new pane: a small hourglass and a clock stay on screen while you write.
+function startSprint(id, text, state) {
+  const pill = document.createElement('button'); pill.type = 'button'; pill.className = 'sandfix'; pill.setAttribute('aria-label', 'Pause the timer');
+  pill.innerHTML = '<canvas></canvas><span class="clk"></span>';
+  const line = document.createElement('div'); line.className = 'sandline'; document.body.append(pill, line); app.classList.add('sprint');
+  const hg = hourglass(pill.querySelector('canvas'), {w: 26, h: 46, flipped: true}); hg.setSand(0.55, true);
+  const clk = pill.querySelector('.clk'); let timerId = null;
+  const elapsed = () => (sprint.pausedAt || Date.now()) - sprint.t0 - sprint.pausedTotal;
+  const stop = () => { clearInterval(timerId); pill.remove(); line.remove(); hg.destroy(); app.classList.remove('sprint'); };
+  const times = () => {
+    const f = Math.min(1, Math.max(0, elapsed() / sprint.ms)), left = Math.max(0, Math.ceil((sprint.ms - Math.max(0, elapsed())) / 1000));
+    hg.setPour(f); hg.setFlowing(!sprint.pausedAt && f < 1 && elapsed() > 0);
+    clk.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+    line.style.width = (1 - f) * 100 + '%'; pill.classList.toggle('low', left <= 60 && f < 1); pill.classList.toggle('paused', !!sprint.pausedAt);
+    if (f >= 1 && !sprint.over) { sprint.over = true; clearInterval(timerId); over(); }
+  };
+  const over = () => {
+    navigator.vibrate && navigator.vibrate(180);
+    const words = plain(text.value).split(/\s+/).filter(Boolean).length, mn = Math.round((sprint.total || sprint.ms) / 60000);
+    openSheet(`<div class="done"><canvas id="doneHg"></canvas><h1>The sand is out.</h1><p class="muted">${words} ${words === 1 ? 'word' : 'words'} in ${mn} min.</p>
+      <div class="row col"><button type="button" id="again5">Turn it over for 5 more minutes</button><button type="button" id="stay">Keep writing, no timer</button><button type="button" id="etchNow">Etch it now</button></div></div>`, 'The sand is out');
+    const big = hourglass(document.getElementById('doneHg'), {w: 150, h: 250, flipped: true}); big.setSand(0.55, true); big.setPour(1);
+    const shut = () => { big.destroy(); sheet.close(); };
+    document.getElementById('again5').onclick = () => { shut(); sprint = {id, ms: 300000, total: (sprint.total || sprint.ms) + 300000, t0: Date.now() + 1200, pausedTotal: 0, pausedAt: 0, over: false}; hg.flip(); times(); timerId = setInterval(times, 200); };
+    document.getElementById('stay').onclick = () => { shut(); stop(); sprint = null; };
+    document.getElementById('etchNow').onclick = () => { shut(); stop(); sprint = null; document.getElementById('go').click(); };
+  };
+  pill.onclick = () => { if (sprint.pausedAt) { sprint.pausedTotal += Date.now() - sprint.pausedAt; sprint.pausedAt = 0; } else sprint.pausedAt = Date.now(); pill.setAttribute('aria-label', sprint.pausedAt ? 'Resume the timer' : 'Pause the timer'); times(); };
+  times(); timerId = setInterval(times, 200);
+  return stop;
+}
+
+async function draft(extra, after) {
   const row = {id: uid(), num: null, title: '', body: '', rec: [], status: 'draft', parent_id: null, is_about: false, has_replay: false, share_replay: true, created_at: new Date().toISOString(), published_at: null, deleted_at: null, subtitle: '', summary: '', tags: [], edited_at: null, ...extra};
-  try { await store.save(row); location.hash = '#/write/' + row.id; } catch (e) { alert('Could not create the pane: ' + e.message); }
+  try { await store.save(row); if (after) after(row.id); location.hash = '#/write/' + row.id; } catch (e) { alert('Could not create the pane: ' + e.message); }
 }
 
 function signIn() {
@@ -986,14 +1274,17 @@ async function desk() {
   const month = Date.now() - 30 * 864e5;
   for (const p of rows.filter(p => p.deleted_at && new Date(p.deleted_at) < month)) await store.remove(p.id);
   rows = (await store.all()).slice().reverse();
-  const item = p => `<li data-id="${p.id}"><a class="t" href="#/write/${p.id}">${p.num ? pad(p.num) + '. ' : ''}${esc(p.title || 'Untitled')}</a>
-    <span>${p.deleted_at ? '<button class="small" data-do="restore">Restore</button>' :
-      `${p.status === 'published' ? '<button class="small" data-do="hide">Hide</button>' : ''}${p.status === 'hidden' ? '<button class="small" data-do="show">Show</button>' : ''} <button class="small" data-do="delete">Delete</button>`}</span></li>`;
+  const item = p => {
+    const when = p.deleted_at ? 'Deleted ' + day(p.deleted_at) : p.status === 'published' ? 'Published ' + day(p.published_at) + (p.edited_at ? ', edited ' + day(p.edited_at) : '') : (p.status === 'hidden' ? 'Hidden' : 'Draft') + (p.created_at ? ', started ' + day(p.created_at) : '');
+    const acts = p.deleted_at ? '<button class="small" data-do="restore">Restore</button>' :
+      `${p.status === 'published' ? `<a class="btn small" href="#/pane/${p.num}">View</a><button class="small" data-do="hide">Hide</button>` : ''}${p.status === 'hidden' ? '<button class="small" data-do="show">Show</button>' : ''}<button class="small del" data-do="delete">Delete</button>`;
+    return `<li data-id="${p.id}"><div class="tb"><a class="t" href="#/write/${p.id}">${p.num ? pad(p.num) + '. ' : ''}${esc(p.title || 'Untitled')}</a><span class="meta2">${when}</span></div><span class="acts">${acts}</span></li>`;
+  };
   const group = (name, f) => { const x = rows.filter(f); return x.length ? `<h2>${name}</h2><ul class="list">${x.map(item).join('')}</ul>` : ''; };
   app.innerHTML = `<h1>The desk</h1><div class="row" style="justify-content:flex-start"><button id="new">New pane</button><button id="down">Download all writing</button>${LIVE ? '<button id="out">Sign out</button>' : ''}</div>` +
     group('Drafts', p => !p.deleted_at && p.status === 'draft') + group('Published', p => !p.deleted_at && p.status === 'published') +
     group('Hidden', p => !p.deleted_at && p.status === 'hidden') + group('Bin, kept for 30 days', p => p.deleted_at);
-  document.getElementById('new').onclick = () => draft({});
+  document.getElementById('new').onclick = () => { location.hash = '#/new'; };
   document.getElementById('down').onclick = () => {
     const text = rows.slice().reverse().filter(p => !p.deleted_at).map(p => `# ${p.title || 'Untitled'}\n\n${p.subtitle ? p.subtitle + '\n\n' : ''}${(p.tags || []).length ? 'Tags: ' + p.tags.join(', ') + '\n\n' : ''}${p.num ? 'sklo ' + pad(p.num) + ', ' + day(p.published_at) : p.status}\n\n${p.body}\n${(p.later || []).map(x => `\nAdded ${day(x.at)}: ${x.text}\n`).join('')}`).join('\n---\n\n');
     const a = document.createElement('a');
@@ -1022,12 +1313,16 @@ async function write(id) {
   const p = {...found, rec: await store.rec(id)};
   const isDraft = p.status === 'draft';
   const recording = p.rec.length > 0 || p.body === '';
-  app.innerHTML = glass(`<div class="meta"><span>${p.num ? 'sklo ' + pad(p.num) : 'Draft'}</span><span id="state"></span></div>
+  const mine = pending && pending.id === id ? pending : null;
+  if (mine) { pending = null; starter = {id, text: mine.text}; sprint = mine.ms ? {id, ms: mine.ms, t0: Date.now(), pausedTotal: 0, pausedAt: 0, over: false} : null; }
+  const ph = starter && starter.id === id && starter.text ? starter.text : 'Type. Mistakes stay in the replay.';
+  app.innerHTML = '<nav class="toc eside" aria-label="Outline"><div class="muted">Outline</div><div class="eol"></div></nav>' + glass(`<div class="meta"><span>${p.num ? 'sklo ' + pad(p.num) : 'Draft'}</span><span id="state"></span></div>
     <input id="title" placeholder="Name this pane" aria-label="Title" style="font-size:34px">
-    <div class="fields">${has('subtitle') ? '<input id="subtitle" placeholder="Subtitle (optional)" aria-label="Subtitle">' : ''}${has('summary') ? '<input id="summary" placeholder="Summary line (optional)" aria-label="Summary">' : ''}${has('tags') ? '<input id="tags" placeholder="Tags, separated by commas (optional)" aria-label="Tags">' : ''}</div>
+    <div class="fields">${has('subtitle') ? '<label class="fl"><span>Subtitle</span><input id="subtitle" placeholder="Shown under the title"></label>' : ''}${has('summary') ? '<label class="fl"><span>Summary line</span><input id="summary" placeholder="One line for the library"></label>' : ''}${has('tags') ? '<label class="fl"><span>Tags</span><input id="tags" placeholder="Separated by commas"></label>' : ''}</div>
+    <details class="toc eoutin"><summary>Outline <span class="muted" id="ecount"></span></summary><div class="eol"></div></details>
     <div class="tools" id="tools">${TOOLS.map(([id, name]) => `<button type="button" class="small" data-tool="${id}">${name}</button>`).join('')}</div>
     <div class="etched" id="preview" hidden></div>
-    <textarea id="text" placeholder="Type. Mistakes stay in the replay." aria-label="Your text"></textarea>
+    <textarea id="text" placeholder="${esc(ph)}" aria-label="Your text"></textarea>
     <label class="check"><input type="checkbox" id="share"> Publish the replay (readers see what you typed and deleted). Unticked, it is erased on publishing.</label>
     <p class="muted" id="count"></p>`, p.parent_id ? 'under' : '') +
     `<div class="row"><button id="go">${isDraft ? 'Etch it' : 'Save changes'}</button><a class="btn" href="#/desk">Back to desk</a></div>`;
@@ -1054,11 +1349,40 @@ async function write(id) {
     clearTimeout(timer); timer = setTimeout(flush, 900);
   };
   const tally = () => { const n = plain(text.value).split(/\s+/).filter(Boolean).length; count.textContent = n + ' words, ' + Math.max(1, Math.round(n / 200)) + ' min read'; };
-  tally();
+  const heads = {list: []};
+  const mark = () => {
+    if (text.hidden) return;
+    let at = -1; heads.list.forEach((h, i) => { if (h.pos <= text.selectionStart) at = i; });
+    app.querySelectorAll('.eol a').forEach(a => a.classList.toggle('on', Number(a.dataset.i) === at));
+  };
+  const drawOutline = () => {
+    heads.list = outline(text.value);
+    const html = heads.list.length ? '<ol>' + heads.list.map((h, i) => `<li class="v${h.level}"><a role="button" tabindex="0" href="#/write/${p.id}" data-pos="${h.pos}" data-i="${i}">${esc(h.text)}</a></li>`).join('') + '</ol>' : '<p class="muted">Start a line with ## and it appears here.</p>';
+    app.querySelectorAll('.eol').forEach(e => e.innerHTML = html);
+    document.getElementById('ecount').textContent = heads.list.length ? '(' + heads.list.length + ')' : '';
+    mark();
+  };
+  const jump = (pos, i) => {
+    if (text.hidden) { const h = preview.querySelectorAll('h2,h3,h4')[i]; if (h) scrollTo(0, h.getBoundingClientRect().top + scrollY - 90); return; }
+    text.focus({preventScroll: true}); text.setSelectionRange(pos, pos);
+    const cs = getComputedStyle(text), m = document.createElement('div');
+    Object.assign(m.style, {position: 'absolute', visibility: 'hidden', whiteSpace: 'pre-wrap', overflowWrap: 'break-word', boxSizing: 'border-box', width: text.clientWidth + 'px', font: cs.font, lineHeight: cs.lineHeight, letterSpacing: cs.letterSpacing, padding: cs.padding});
+    m.textContent = text.value.slice(0, pos) + '\u200b'; document.body.appendChild(m);
+    const y = m.scrollHeight - parseFloat(cs.lineHeight || 30); m.remove();
+    text.scrollTop = Math.max(0, y - 40);
+    scrollBy(0, text.getBoundingClientRect().top + (y - text.scrollTop) - 150);
+    mark();
+  };
+  app.querySelectorAll('.eol').forEach(e => {
+    e.onclick = ev => { const a = ev.target.closest('a[data-pos]'); if (a) { ev.preventDefault(); jump(Number(a.dataset.pos), Number(a.dataset.i)); } };
+    e.onkeydown = ev => { if (ev.key === ' ' && ev.target.matches('a[data-pos]')) { ev.preventDefault(); ev.target.click(); } };
+  });
+  ['keyup', 'click', 'focus'].forEach(ev => text.addEventListener(ev, mark));
+  tally(); drawOutline();
   text.oninput = () => {
     const now = Date.now();
     if (recording) p.rec.push(step(p.body, text.value, Math.min(now - last, 5000)));
-    last = now; p.body = text.value; tally(); touched();
+    last = now; p.body = text.value; tally(); drawOutline(); touched();
   };
   for (const el of [title, subIn, sumIn, tagIn]) if (el) el.oninput = touched;
   share.onchange = touched;
@@ -1161,7 +1485,10 @@ async function write(id) {
   const warn = e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } };
   const hide = () => { if (document.hidden) flush(); };
   addEventListener('beforeunload', warn); document.addEventListener('visibilitychange', hide);
+  let stopSprint = null;
+  if (isDraft && sprint && sprint.id === id && !sprint.over) stopSprint = startSprint(id, text, state);
   leave = async () => {
+    stopSprint && stopSprint();
     removeEventListener('beforeunload', warn); document.removeEventListener('visibilitychange', hide);
     await flush();
     if (!isDraft && dirty && confirm('Save your changes to this pane?')) await save({...collect(), edited_at: new Date().toISOString()}).catch(e => alert('Not saved: ' + e.message));
@@ -1185,7 +1512,7 @@ async function route() {
   if (spy) { removeEventListener('scroll', spy); spy = null; }
   lockSlug = '';
   const [, page = '', arg, sub] = location.hash.split('/');
-  app.classList.toggle('wide', !page);
+  app.classList.toggle('wide', !page); app.classList.toggle('editing', page === 'write');
   try {
     if (!page) await home();
     else if (page === 'pane') await pane(Number(arg));
@@ -1194,11 +1521,13 @@ async function route() {
     else if (page === 'about') await about();
     else if (page === 'privacy') privacy();
     else if (page === 'desk') await desk();
+    else if (page === 'new') newPane();
     else if (page === 'write') await write(arg);
     else broken();
   } catch (e) {
     app.innerHTML = glass(`<h1>The glass is clouded.</h1><p>The panes could not be loaded. ${esc(e.message)}</p>`);
   }
+  const h1 = app.querySelector('h1'); document.title = page && h1 && h1.textContent.trim() ? h1.textContent.trim() + ' · sklo' : 'sklo';
   const to = page === 'pane' && sub && document.querySelector(`#body [data-s="${CSS.escape(dec(sub))}"]`);
   if (to) { let y = 0, e = to; while (e) { y += e.offsetTop; e = e.offsetParent; } scrollTo(0, Math.max(0, y - 90)); } else scrollTo(0, 0);
 }
