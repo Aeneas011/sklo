@@ -240,7 +240,7 @@ main[data-page=archive]{max-width:none!important;padding-left:0!important;paddin
 .wrow .wm{transition:opacity .6s var(--e)}
 .wrow .wl{max-height:3.2em;overflow:hidden;transition:max-height .6s var(--e),opacity .4s var(--e),margin .6s var(--e)}
 .wrow .wx{display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;font:400 24px/1.5 'Courier Prime',serif;transition:grid-template-rows .7s var(--e),opacity .5s var(--e),margin .7s var(--e)}
-.wrow .wxi{display:block;min-height:0;overflow:hidden}
+.wrow .wxi{display:block;min-height:0;overflow:hidden}.wrow .wxt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;line-clamp:6;overflow:hidden}
 .wrow .wgo{transition:letter-spacing .6s var(--e)}
 @media (hover:hover){
 .wrow:hover{opacity:1}
@@ -745,6 +745,7 @@ const PTOOLS = `<details class="ptools" id="ptools"><summary>Numbers and words</
   <p class="muted" style="font-size:15px;margin-top:14px">Syllable counts are approximate. Rhymes and meanings come from Datamuse, for English words. Only the word you ask about is sent.</p></details>`;
 
 /* ---------- pages ---------- */
+const cut = (t, n) => t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t;
 const firstLine = p => plain(p.body).split('\n').find(t => t.trim()) || '';
 const INTRO = `<div class="intro"><p class="motto">Since Knowing Lives On</p><p>I'm Aeneas. I blog and write poems about what I watch and think, so I can see how my mind changes. I type every piece by hand: pasting is switched off.</p></div>`;
 
@@ -753,12 +754,11 @@ async function home() {
   const Q = `<section class="hm-s hm-hero"><div class="hm-in" style="width:100%"><p class="hm-k">One question</p><h1 class="hm-q">What is left of you when you write it <span class="o">yourself</span>?</h1></div></section>`;
   if (!p) { app.innerHTML = Q + `<section class="hm-s hm-c"><div class="hm-in"><p class="hm-t">Nothing here yet. The first piece is coming.</p></div></section>`; return; }
   const L = x => plain(x.body).split('\n').map(t => t.trim()).filter(Boolean);
-  const cut = (t, n) => t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t;
   const lines = L(p).slice(0, 5).map(t => cut(t, 90)), three = L(p).slice(0, 3).map(t => cut(t, 56));
   const withNote = list.find(x => /\{\{.+?\}\}/.test(x.body));
   const mg = withNote ? withNote.body.split('\n').map(t => t.trim()).filter(Boolean).slice(0, 6).map(t => { const ns = [...t.matchAll(/\{\{(.+?)\}\}/g)].map(m => m[1]).join(' '); return `<div class="r"><span>${esc(cut(plain(t), 90))}</span><span class="n">${esc(plain(ns))}</span></div>`; }).join('') : '';
   const rows = list.slice(0, 4).map((x, i) => { const ls = L(x).slice(0, 4).map(t => cut(t, 140)), words = plain(x.body).split(/\s+/).filter(Boolean).length;
-    return `<a class="wrow${i === 0 ? ' inv' : ''}" href="#/pane/${x.num}"><span class="wn">${pad(x.num)}</span><span class="wb"><span class="wt">${esc(x.title)}</span><span class="wl">${esc(ls[0] || '')}</span><span class="wx"><span class="wxi">${ls.map(esc).join('<br>')}<span class="wgo">Read the whole piece &rarr;</span></span></span></span><span class="wm"><span>${day(x.published_at)}</span><span>${esc((x.tags || [])[0] || '')}</span><span>${words} words</span></span></a>`; }).join('');
+    return `<a class="wrow${i === 0 ? ' inv' : ''}" href="#/pane/${x.num}"><span class="wn">${pad(x.num)}</span><span class="wb"><span class="wt">${esc(x.title)}</span><span class="wl">${esc(ls[0] || '')}</span><span class="wx"><span class="wxi"><span class="wxt">${ls.slice(0, 3).map(esc).join('<br>')}</span><span class="wgo">Read the whole piece &rarr;</span></span></span></span><span class="wm"><span>${day(x.published_at)}</span><span>${esc((x.tags || [])[0] || '')}</span><span>${words} words</span></span></a>`; }).join('');
   app.innerHTML = Q +
     `<section class="hm-s hm-c"><div class="hm-in"><p class="hm-t">Machines will write anything for you now. They are fast and they are good at it. I'm 26, and I wanted to know what I can still do on my own.</p></div></section>
     <section class="hm-s hm-c hm-d"><div class="hm-in"><p class="hm-k">How it works</p><h2 class="hm-h m">So I type every word myself.</h2><p class="hm-pp">No pasting. The editor on this site has paste switched off, and I did that on purpose. A poem takes me an evening. Some of them are bad, and they stay up.</p>
@@ -871,7 +871,7 @@ async function archive() {
     const hits = list.filter(p => (!pick || (p.tags || []).includes(pick)) && (!q || [p.title, p.subtitle, p.summary, (p.tags || []).join(' '), plain(everything(p).replace(/\{\{|\}\}/g, ' '))].join(' ').toLowerCase().includes(q)));
     document.getElementById('found').innerHTML = hits.length ? hits.map((p, i) => {
       const ls = lines(p), words = plain(p.body).split(/\s+/).filter(Boolean).length;
-      return `<a class="wrow${i === 0 && !pick && !q ? ' inv' : ''}" href="#/pane/${p.num}"><span class="wn">${pad(p.num)}</span><span class="wb"><span class="wt">${esc(p.title)}</span><span class="wl">${esc(ls[0] || '')}</span><span class="wx"><span class="wxi">${ls.slice(0, 4).map(esc).join('<br>')}<span class="wgo">Read the whole piece &rarr;</span></span></span></span><span class="wm"><span>${day(p.published_at)}</span><span>${esc((p.tags || [])[0] || '')}</span><span>${words} words</span></span></a>`;
+      return `<a class="wrow${i === 0 && !pick && !q ? ' inv' : ''}" href="#/pane/${p.num}"><span class="wn">${pad(p.num)}</span><span class="wb"><span class="wt">${esc(p.title)}</span><span class="wl">${esc(ls[0] || '')}</span><span class="wx"><span class="wxi"><span class="wxt">${ls.slice(0, 3).map(t => esc(cut(t, 120))).join('<br>')}</span><span class="wgo">Read the whole piece &rarr;</span></span></span></span><span class="wm"><span>${day(p.published_at)}</span><span>${esc((p.tags || [])[0] || '')}</span><span>${words} words</span></span></a>`;
     }).join('') : '<p class="muted" style="padding:40px 0">Nothing says that.</p>';
   };
   document.getElementById('q').oninput = draw;
