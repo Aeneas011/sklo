@@ -223,7 +223,7 @@ body.typing header,body.typing footer,body.typing .actions,body.typing main[data
 @media (min-width:1100px){main[data-page=write].editing{max-width:1120px;grid-template-columns:minmax(0,1fr) 280px;column-gap:40px}
 main.editing>.pane{grid-column:1;grid-row:1}main.editing>.actions{grid-column:1;grid-row:2}main.editing>.ptools{grid-column:2;grid-row:1}}
 
-.wallhead{position:relative;padding:10px 0 10px}.wallhead h1{margin:0;font-size:clamp(56px,11vw,150px);line-height:.85;position:relative}
+.wallhead{position:relative;padding:10px 0 10px}.wallhead h1{margin:0;font-size:clamp(52px,min(9vw,17vh),124px);line-height:.85;position:relative}
 .ghosty,.ghost,.wrow .wn{transform:translateZ(0)}.ghosty{position:absolute;right:-10px;top:-30px;font:800 clamp(160px,34vw,480px)/.74 'Barlow Condensed',sans-serif;color:transparent;-webkit-text-stroke:2px #e4e4e4;pointer-events:none}
 .wcount{position:relative;font:700 18px 'Barlow Condensed';letter-spacing:3px;text-transform:uppercase;margin:12px 0 22px}
 .wfilter{position:relative;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:34px}
@@ -231,16 +231,16 @@ main.editing>.pane{grid-column:1;grid-row:1}main.editing>.actions{grid-column:1;
 .wfilter input{flex:1 1 220px;max-width:300px;margin-left:auto;font-size:18px}
 main[data-page=archive]{max-width:none!important;padding-left:0!important;padding-right:0!important}
 .wallhead{padding:10px max(18px,calc((100vw - 1240px)/2 + 18px)) 10px}
-.wrow{content-visibility:auto;contain-intrinsic-size:auto 300px;display:flex;gap:clamp(12px,3vw,30px);align-items:flex-start;padding:28px max(18px,calc((100vw - 1240px)/2 + 18px));border-top:6px solid #111;text-decoration:none;color:#111;background:#fff;}
-.wrow .wn{font:800 clamp(56px,10vw,140px)/.8 'Barlow Condensed';color:transparent;-webkit-text-stroke:2px #111;min-width:clamp(110px,16vw,230px)}
-.wrow .wb{flex:1;min-width:0;display:block}.wrow .wt{display:block;font:800 clamp(38px,7.4vw,96px)/.92 'Barlow Condensed';text-transform:uppercase;overflow-wrap:anywhere}
-.wrow .wl{display:block;margin-top:10px;font:italic 22px/1.4 'Courier Prime',serif;color:#444}
+.wrow{content-visibility:auto;contain-intrinsic-size:auto 170px;display:flex;gap:clamp(12px,3vw,30px);align-items:flex-start;padding:clamp(14px,2.6vh,24px) max(18px,calc((100vw - 1240px)/2 + 18px));border-top:5px solid #111;text-decoration:none;color:#111;background:#fff;}
+.wrow .wn{font:800 clamp(44px,min(7vw,12vh),96px)/.8 'Barlow Condensed';color:transparent;-webkit-text-stroke:2px #111;min-width:clamp(96px,12vw,160px)}
+.wrow .wb{flex:1;min-width:0;display:block}.wrow .wt{display:block;font:800 clamp(32px,min(5.6vw,10vh),70px)/.92 'Barlow Condensed';text-transform:uppercase;overflow-wrap:anywhere}
+.wrow .wl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;margin-top:8px;font:italic 19px/1.4 'Courier Prime',serif;color:#444}
 .wrow .wgo{display:block;margin-top:12px;font:800 19px 'Barlow Condensed';letter-spacing:3px;text-transform:uppercase;text-decoration:underline;text-underline-offset:6px}
 .wrow{--e:cubic-bezier(.22,1,.36,1);transition:background-color .6s var(--e),color .6s var(--e),opacity .6s var(--e)}
 .wrow .wn,.wrow .wt{transform-origin:0 60%;transition:transform .7s var(--e),color .6s var(--e),-webkit-text-stroke-color .6s var(--e);will-change:transform}
 .wrow .wm{transition:opacity .6s var(--e)}
-.wrow .wl{max-height:3.2em;overflow:hidden;transition:max-height .6s var(--e),opacity .4s var(--e),margin .6s var(--e)}
-.wrow .wx{display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;font:400 24px/1.5 'Courier Prime',serif;transition:grid-template-rows .7s var(--e),opacity .5s var(--e),margin .7s var(--e)}
+.wrow .wl{max-height:2.8em;overflow:hidden;transition:max-height .6s var(--e),opacity .4s var(--e),margin .6s var(--e)}
+.wrow .wx{display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;font:400 20px/1.5 'Courier Prime',serif;transition:grid-template-rows .7s var(--e),opacity .5s var(--e),margin .7s var(--e)}
 .wrow .wxi{display:block;min-height:0;overflow:hidden}.wrow .wxt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;line-clamp:6;overflow:hidden}
 .wrow .wgo{transition:letter-spacing .6s var(--e)}
 @media (hover:hover){
@@ -287,16 +287,6 @@ main[data-page=archive]{max-width:none!important;padding-left:0!important;paddin
 .hm-mg .n{font:500 clamp(22px,2.6vw,30px)/1.1 'Caveat',cursive;color:var(--pencil);transform:rotate(-2deg)}
 .hm-go{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;margin-top:34px}.hm-go .hm-lk{margin-top:0}
 @media (max-width:700px){.hm-q .o,.hm-h .o{-webkit-text-stroke-width:2px}.hm-mg .r{grid-template-columns:1fr;gap:0}}
-#veil{position:fixed;inset:0;z-index:200;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;transform:translate3d(0,100%,0);pointer-events:none;will-change:transform;visibility:hidden}
-#veil svg{width:min(300px,56vw);height:auto;opacity:0;transform:translate3d(0,14px,0) scale(.96)}
-#veil.in,#veil.out{visibility:visible}
-#veil.in{transform:translate3d(0,0,0);transition:transform .42s cubic-bezier(.76,0,.24,1);pointer-events:auto}
-#veil.in.on svg{opacity:1;transform:none;transition:opacity .3s ease,transform .5s cubic-bezier(.22,1,.36,1)}
-#veil.in.on svg g{animation:vk .5s cubic-bezier(.22,1,.36,1) backwards}#veil.in.on svg g:nth-child(2){animation-delay:.05s}#veil.in.on svg g:nth-child(3){animation-delay:.1s}#veil.in.on svg g:nth-child(4){animation-delay:.15s}
-@keyframes vk{from{opacity:0;transform:translateY(12px)}}
-#veil.out{transform:translate3d(0,-100%,0);transition:transform .55s cubic-bezier(.76,0,.24,1)}
-#veil.out svg{opacity:0;transform:translate3d(0,-14px,0);transition:opacity .25s ease,transform .45s ease}
-@media (prefers-reduced-motion:reduce){#veil{display:none}}
 </style>
 </head>
 <body>
@@ -1154,23 +1144,25 @@ async function route() {
   }
   await whoAmI();
 
-  const veil = document.createElement('div'); veil.id = 'veil'; veil.setAttribute('aria-hidden', 'true');
-  veil.innerHTML = `<svg viewBox="0 0 158 46"><g><circle cx='19' cy='19' r='17' fill='none' stroke='#fff' stroke-width='3'/><circle cx='19' cy='19' r='13' fill='none' stroke='#fff' stroke-width='.9'/><line x1='19' y1='36' x2='19' y2='45' stroke='#fff' stroke-width='3'/><text x='19' y='27' text-anchor='middle' font-size='23' font-weight='800' fill='#fff' font-family='Barlow Condensed,sans-serif'>S</text></g><g><circle cx='59' cy='19' r='17' fill='none' stroke='#fff' stroke-width='3'/><circle cx='59' cy='19' r='13' fill='none' stroke='#fff' stroke-width='.9'/><line x1='59' y1='36' x2='59' y2='45' stroke='#fff' stroke-width='3'/><text x='59' y='27' text-anchor='middle' font-size='23' font-weight='800' fill='#fff' font-family='Barlow Condensed,sans-serif'>K</text></g><g><circle cx='99' cy='19' r='17' fill='none' stroke='#fff' stroke-width='3'/><circle cx='99' cy='19' r='13' fill='none' stroke='#fff' stroke-width='.9'/><line x1='99' y1='36' x2='99' y2='45' stroke='#fff' stroke-width='3'/><text x='99' y='27' text-anchor='middle' font-size='23' font-weight='800' fill='#fff' font-family='Barlow Condensed,sans-serif'>L</text></g><g><circle cx='139' cy='19' r='17' fill='none' stroke='#fff' stroke-width='3'/><circle cx='139' cy='19' r='13' fill='none' stroke='#fff' stroke-width='.9'/><line x1='139' y1='36' x2='139' y2='45' stroke='#fff' stroke-width='3'/><text x='139' y='27' text-anchor='middle' font-size='23' font-weight='800' fill='#fff' font-family='Barlow Condensed,sans-serif'>O</text></g></svg>`; document.body.appendChild(veil);
   const wait = ms => new Promise(r => setTimeout(r, ms)), calm = matchMedia('(prefers-reduced-motion: reduce)');
-  let lastKey = null, busy = false, again = false;
+  let lastKey = null, nav = 0;
+  // Leaving a page: the text slips left and fades. Arriving: the blocks rise into place one after another.
+  const rise = () => {
+    const units = [...app.querySelectorAll(':scope > *, #found > *, #hmrows > *, .list > li')].filter(el => {
+      const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+      return r.top < innerHeight && r.bottom > 0 && cs.position !== 'fixed' && !el.querySelector('.eside,.ptools');
+    }).slice(0, 16);
+    units.forEach((el, i) => el.animate([{opacity: 0, transform: 'translate3d(0,16px,0)'}, {opacity: 1, transform: 'translate3d(0,0,0)'}], {duration: 460, delay: i * 28, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards'}));
+  };
   async function go() {
-    const [, pg = '', ar = ''] = location.hash.split('/'), key = pg + '/' + ar, first = lastKey === null, same = key === lastKey;
+    const [, pg = '', ar = ''] = location.hash.split('/'), key = pg + '/' + ar, first = lastKey === null, same = key === lastKey, my = ++nav;
     lastKey = key;
     if (first || same || calm.matches) { await route(); return; }
-    if (busy) { again = true; return; }
-    busy = true;
-    veil.className = 'in'; void veil.offsetWidth; veil.classList.add('on');
-    await wait(430);
-    do { again = false; await route(); } while (again);
-    do { await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); if (again) { again = false; await route(); again = false; } else break; } while (true);
-    veil.className = 'out'; await wait(580);
-    veil.className = ''; busy = false;
-    if (again) { again = false; await route(); }
+    const out = app.animate([{opacity: 1, transform: 'translate3d(0,0,0)'}, {opacity: 0, transform: 'translate3d(-18px,0,0)'}], {duration: 150, easing: 'cubic-bezier(.5,0,1,1)', fill: 'forwards'});
+    await wait(150);
+    if (my !== nav) { out.cancel(); return; }
+    await route(); out.cancel();
+    if (my === nav && pg !== 'write') rise();
   }
   addEventListener('hashchange', go);
   go();
