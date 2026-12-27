@@ -325,8 +325,9 @@ html[data-theme=dark] .bb-c:hover{background:var(--y);color:#111}html[data-theme
 html[data-theme=dark] .bb-lib .bb-c{background:#fff;color:#111}html[data-theme=dark] .bb-lib .bb-c.empty{background:transparent}
 html[data-theme=dark] ::selection{background:var(--y);color:#111}
 .keys .cap circle:first-child{fill:var(--bg)}.keys .p .cap circle:first-child{fill:var(--y)}
-#theme{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:2px solid #fff;border-radius:999px;background:transparent;color:#fff;font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
-#theme:hover{background:var(--y);color:#111;border-color:var(--y)}#theme svg{display:block;width:18px;height:18px}
+header>nav{margin-left:auto}#theme{flex:none;margin-left:8px;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 12px;border:2px solid var(--fg);border-radius:999px;background:transparent;color:var(--fg);font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background-color .3s}
+#theme:hover{background:var(--y);color:#111;border-color:var(--y)}
+@media (max-width:600px){#theme{padding:0 9px}#thl{display:none}}#theme svg{display:block;width:18px;height:18px}
 #theme .sun{display:none}html[data-theme=dark] #theme .sun{display:block}html[data-theme=dark] #theme .moon{display:none}
 #tk{display:flex;align-items:center;gap:clamp(18px,3vw,50px);min-width:0;flex:1;overflow:hidden}
 </style>
@@ -336,8 +337,9 @@ html[data-theme=dark] ::selection{background:var(--y);color:#111}
 <header>
   <a class="brand" href="#/" aria-label="S.K.L.O. home"><svg class="keys" viewBox="0 0 158 46" width="158" height="46" role="img" aria-hidden="true" font-family="Barlow Condensed,Arial Narrow,sans-serif"><g class="kk"><line x1="19" y1="30" x2="19" y2="45" stroke="currentColor" stroke-width="3"/><g class="cap"><circle cx="19" cy="19" r="17" fill="#fff" stroke="currentColor" stroke-width="3"/><circle cx="19" cy="19" r="13" fill="none" stroke="currentColor" stroke-width=".9"/><text x="19" y="27" text-anchor="middle" font-size="23" font-weight="800" fill="currentColor">S</text></g></g><g class="kk"><line x1="59" y1="30" x2="59" y2="45" stroke="currentColor" stroke-width="3"/><g class="cap"><circle cx="59" cy="19" r="17" fill="#fff" stroke="currentColor" stroke-width="3"/><circle cx="59" cy="19" r="13" fill="none" stroke="currentColor" stroke-width=".9"/><text x="59" y="27" text-anchor="middle" font-size="23" font-weight="800" fill="currentColor">K</text></g></g><g class="kk"><line x1="99" y1="30" x2="99" y2="45" stroke="currentColor" stroke-width="3"/><g class="cap"><circle cx="99" cy="19" r="17" fill="#fff" stroke="currentColor" stroke-width="3"/><circle cx="99" cy="19" r="13" fill="none" stroke="currentColor" stroke-width=".9"/><text x="99" y="27" text-anchor="middle" font-size="23" font-weight="800" fill="currentColor">L</text></g></g><g class="kk"><line x1="139" y1="30" x2="139" y2="45" stroke="currentColor" stroke-width="3"/><g class="cap"><circle cx="139" cy="19" r="17" fill="#fff" stroke="currentColor" stroke-width="3"/><circle cx="139" cy="19" r="13" fill="none" stroke="currentColor" stroke-width=".9"/><text x="139" y="27" text-anchor="middle" font-size="23" font-weight="800" fill="currentColor">O</text></g></g></svg><small>Since Knowing Lives On</small></a>
   <nav><a href="#/">Home</a><a href="#/archive">Library</a><a href="#/about">About</a><a href="#/desk" id="deskLink" hidden>Desk</a></nav>
+  <button type="button" id="theme" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span id="thl">Dark</span></button>
 </header>
-<div id="ticker"><span id="tk"></span><button type="button" id="theme" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span id="thl">Dark</span></button></div>
+<div id="ticker"><span id="tk"></span></div>
 <div id="banner"></div>
 <main id="app"></main>
 <footer><span>S.K.L.O. · Since Knowing Lives On · by Aeneas</span><a href="#/privacy">Privacy</a></footer>
@@ -687,7 +689,7 @@ function watcher(button, p, seed) {
 /* ---------- the page writes itself on load; touch or a key finishes it ---------- */
 const TYPE_MS = 3500;
 // Text types itself in sections. Every section starts a little after the one before it, and they all run at the same time.
-const SKIP_TYPE = '.aside,button,pre,.ink,svg,input,textarea,select,script,style,.btn,.wx,dialog';
+const SKIP_TYPE = '.stub,.aside,button,pre,.ink,svg,input,textarea,select,script,style,.btn,.wx,dialog';
 function textNodes(el, out = []) {
   const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {acceptNode: n => n.nodeValue.trim() && !n.parentElement.closest(SKIP_TYPE) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT});
   for (let n; (n = w.nextNode());) out.push(n);
@@ -721,9 +723,9 @@ function typeIn(root, done, o = {}) {
   if (!root || reduced()) return fin();
   const groups = (o.groups || bodyGroups(root)).filter(g => g.length);
   if (!groups.length) return fin();
-  const step = Math.min(o.step ?? 240, 3600 / Math.max(1, groups.length - 1)), base = o.base ?? 0;
+  const step = Math.min(o.step ?? 240, 2200 / Math.max(1, groups.length - 1)), base = o.base ?? 0;
   const secs = groups.map((nodes, k) => {
-    const len = nodes.reduce((a, n) => a + n.nodeValue.length, 0), per = Math.min(o.per ?? 10, 2600 / len), pause = Math.min(110, per * 8);
+    const len = nodes.reduce((a, n) => a + n.nodeValue.length, 0), per = Math.min(o.per ?? 10, 1500 / len), pause = 0;
     let at = base + k * step;
     const parts = nodes.map(n => {
       const full = n.nodeValue, rest = document.createElement('span');
@@ -752,7 +754,7 @@ function typeIn(root, done, o = {}) {
       while (x.cur < x.parts.length && t >= x.parts[x.cur].e) { const p = x.parts[x.cur++]; p.n.nodeValue = p.full; p.rest.remove(); }
       if (x.cur >= x.parts.length) { x.caret.remove(); x.over = true; continue; }
       const p = x.parts[x.cur], k = t < p.s ? 0 : Math.floor((t - p.s) / x.per);
-      p.n.nodeValue = p.full.slice(0, k); p.rest.textContent = p.full.slice(k); p.n.after(x.caret);
+      p.n.nodeValue = p.full.slice(0, k); p.rest.textContent = p.full.slice(k); 
     }
     if (t >= last) { ended = true; off(); later(fin, 250); return; }
     requestAnimationFrame(frame);
@@ -764,7 +766,7 @@ function typePage() {
   const pg = app.dataset.page;
   if (pg === 'write' || pg === 'new' || reduced()) return;
   const groups = pageGroups();
-  if (groups.length) typeIn(app, null, {groups, step: 60, per: 9});
+  if (groups.length) typeIn(app, null, {groups, step: 45, per: 5});
 }
 // Margin notes sit beside the line they belong to, and never on top of each other.
 function placeNotes() {
@@ -937,7 +939,7 @@ async function pane(num) {
       ${owner ? `<button id="addThought">Add a thought</button><a class="btn" href="#/write/${p.id}">Edit</a><button id="again">I changed my mind</button>` : ''}
     </div>
     <nav class="hop" aria-label="Neighbouring pieces">${older ? `<a data-nav="older" href="#/pane/${older.num}"><small>&larr; Older &middot; No. ${pad(older.num)}</small><b>${esc(older.title)}</b></a>` : '<span></span>'}${newer ? `<a data-nav="newer" class="r" href="#/pane/${newer.num}"><small>Newer &middot; No. ${pad(newer.num)} &rarr;</small><b>${esc(newer.title)}</b></a>` : '<span></span>'}</nav></div></article>`;
-  skipType ? placeNotes() : typeIn(document.getElementById('body'), placeNotes, {base: 350, step: 220});
+  skipType ? placeNotes() : typeIn(document.getElementById('body'), placeNotes, {base: 250, step: 160, per: 5});
   const a = document.getElementById('again');
   if (a) a.onclick = () => draft({title: p.title, parent_id: p.id});
   if (owner) laterThoughts(p);
@@ -1036,7 +1038,7 @@ async function about() {
     ${CONTACT_EMAIL ? `<div class="etched"><p>If you read something and see it differently, write to me: ${mail()}</p></div>` : ''}
     <p class="sign">Aeneas</p>
     <div class="row">${owner ? (p ? `<a class="btn" href="#/write/${p.id}">Edit</a>` : '<button id="make">Write my own letter</button>') : ''}</div>`;
-  typeIn(document.getElementById('body'), null, {base: 350, step: 220});
+  typeIn(document.getElementById('body'), null, {base: 250, step: 160, per: 5});
   const m = document.getElementById('make');
   if (m) m.onclick = () => draft({title: "Hi, I'm Aeneas.", is_about: true});
 }
