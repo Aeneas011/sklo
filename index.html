@@ -350,8 +350,8 @@ const check = ({data, error}) => { if (error) throw error; return data; };
 const EXTRA = ['later', 'subtitle', 'summary', 'tags', 'edited_at'];
 let extras = EXTRA.slice(), ALL = [];
 const has = c => extras.includes(c);
-let haveAll = false, allAt = 0, loading = null;
-const stale = () => { allAt = 0; haveAll = false; };
+let haveAll = false, allAt = 0, loading = null, gen = 0;
+const stale = () => { allAt = 0; haveAll = false; gen++; };
 const store = {
   async all() {
     if (!LIVE) return ALL = local();
@@ -362,6 +362,7 @@ const store = {
   load() {
     if (loading) return loading;
     loading = (async () => {
+      const g = gen;
       const ask = () => db.from('panes').select(FIELDS + extras.map(c => ',' + c).join('')).order('created_at');
       let r = await ask();
       for (let i = 0; i < EXTRA.length && r.error?.code === '42703'; i++) {
@@ -369,7 +370,7 @@ const store = {
         extras = extras.filter(x => c ? x !== c : false);
         r = await ask();
       }
-      ALL = check(r); haveAll = true; allAt = Date.now(); return ALL;
+      ALL = check(r); if (g === gen) { haveAll = true; allAt = Date.now(); } return ALL;
     })().finally(() => { loading = null; });
     return loading;
   },
@@ -390,7 +391,7 @@ const store = {
     return check(await db.from('panes').select('rec').eq('id', id).single()).rec || [];
   },
   async save(row) {
-    if (LIVE) { stale(); const r = {...row}; EXTRA.filter(c => !has(c)).forEach(c => delete r[c]); return check(await db.from('panes').upsert(r)); }
+    if (LIVE) { stale(); const r = {...row}; EXTRA.filter(c => !has(c)).forEach(c => delete r[c]); try { return check(await db.from('panes').upsert(r)); } finally { stale(); } }
     const rows = local().slice(), i = rows.findIndex(p => p.id === row.id);
     if (i < 0) rows.push(row); else rows[i] = {...rows[i], ...row};
     keep(rows);
@@ -805,7 +806,7 @@ async function home() {
   if (!p) { app.innerHTML = `<section class="bb-lib"><div class="bb-in"><h1 class="bb-q">${rich(cfg.question)}</h1><p class="bb-note">Nothing here yet. The first piece is coming.</p></div></section>`; return; }
   const lines = plain(p.body).split('\n').map(t => t.trim()).filter(Boolean).slice(0, 3).map(t => cut(t, 120));
   const tags = [...new Set(list.flatMap(x => x.tags || []))].sort();
-  const cards = list.slice(0, 3).map(x => `<a class="bb-c" href="#/pane/${x.num}"><span class="n">${pad(x.num)}</span><span><b>${esc(x.title)}</b><small>${esc(short(x.published_at))} &middot; ${words(x)} words${(x.tags || [])[0] ? '<br>' + esc(x.tags[0]) : ''}</small></span></a>`).join('') +
+  const cards = list.slice(0, 3).reverse().map(x => `<a class="bb-c" href="#/pane/${x.num}"><span class="n">${pad(x.num)}</span><span><b>${esc(x.title)}</b><small>${esc(short(x.published_at))} &middot; ${words(x)} words${(x.tags || [])[0] ? '<br>' + esc(x.tags[0]) : ''}</small></span></a>`).join('') +
     (list.length < 3 ? `<span class="bb-c empty"><span class="n">${pad(p.num + 1)}</span><span><b>Next one<br>not written yet</b></span></span>` : '');
   const more = list.slice(1, 4).map(x => `<li><a href="#/pane/${x.num}"><b>${esc(x.title)}</b><small>${esc(short(x.published_at))} &middot; ${words(x)} words</small></a></li>`).join('');
   app.innerHTML = `<section class="bb-top">
@@ -1060,7 +1061,8 @@ const TOOLS = [['bold','<b>Bold</b>'],['slant','<i>Italic</i>'],['head','Heading
 
 async function write(id) {
   if (!owner) return signIn();
-  const rows = await store.all(), found = rows.find(p => p.id === id);
+  let rows = await store.all(), found = rows.find(p => p.id === id);
+  if (!found) { stale(); rows = await store.all(); found = rows.find(p => p.id === id); }
   if (!found) return broken();
   const p = {...found, rec: await store.rec(id)};
   const isDraft = p.status === 'draft';
